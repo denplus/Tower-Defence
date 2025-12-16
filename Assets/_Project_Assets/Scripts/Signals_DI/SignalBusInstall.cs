@@ -9,11 +9,7 @@ namespace Scripts.Signals_DI
         {
             SignalBusInstaller.Install(container);
 
-            container.DeclareSignal<EnemyDeathSignal>();
             container.DeclareSignal<OpenDialogSignal>();
-            container.DeclareSignal<PlayerDiamondsCollectSignal>();
-            container.DeclareSignal<PlayerDistanceChangeSignal>();
-            container.DeclareSignal<PlayerHealthChangeSignal>();
         }
     }
 }

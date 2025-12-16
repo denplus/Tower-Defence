@@ -7,8 +7,7 @@ namespace Scripts.Utils
             public enum Scenes
             {
                 None = -1,
-                Lobby,
-                Game,
+                MainScene,
             }
         }
     }

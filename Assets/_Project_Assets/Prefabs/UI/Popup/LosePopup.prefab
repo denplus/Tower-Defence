@@ -145,6 +145,8 @@ GameObject:
   - component: {fileID: 776748096744899660}
   - component: {fileID: 6296152152262329480}
   - component: {fileID: 8289128936677020715}
+  - component: {fileID: 7186860549322038713}
+  - component: {fileID: 1649222823160070673}
   m_Layer: 5
   m_Name: LosePopup
   m_TagString: Untagged
@@ -211,6 +213,32 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!225 &7186860549322038713
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8767247216979472048}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
+--- !u!114 &1649222823160070673
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8767247216979472048}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a91e40d51b4cc0b4bb44133fac848f1c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _canvasGroup: {fileID: 7186860549322038713}
+  _closeBtn: {fileID: 3191594171114373945}
 --- !u!1001 &4221856867709582659
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -329,6 +357,18 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e2e44a92b125ec3499a5e9426bbcbdac, type: 3}
+--- !u!114 &3191594171114373945 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1647716644000480890, guid: e2e44a92b125ec3499a5e9426bbcbdac,
+    type: 3}
+  m_PrefabInstance: {fileID: 4221856867709582659}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!224 &4006135364959968267 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 941158384656113992, guid: e2e44a92b125ec3499a5e9426bbcbdac,

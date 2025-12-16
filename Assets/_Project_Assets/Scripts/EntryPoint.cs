@@ -26,32 +26,16 @@ namespace Scripts
             projContainer.Bind<IAnalyticsService>().FromInstance(analyticsService).AsSingle();
             // projContainer.BindInterfacesAndSelfTo<FirebaseAnalyticsService>().AsSingle(); // TODO: uncomment when Firebase solution will be ready
 
-            IStatsService statsService = new StatsService(persistentService, signalBus);
-            projContainer.Bind<IStatsService>().FromInstance(statsService).AsSingle();
-
             ISceneService sceneService = new SceneService();
             projContainer.Bind<ISceneService>().FromInstance(sceneService).AsSingle();
 
-            sceneService.LoadSceneWithUnity(Const.SceneNames.Scenes.Lobby);
-
             SetSaveDefaultValue(persistentService, settingsProvider);
+            
+            sceneService.LoadSceneWithUnity(Const.SceneNames.Scenes.MainScene);
         }
 
         private void SetSaveDefaultValue(IPersistentService persistentService, ISettingsProvider settingsProvider)
         {
-            var settingsData = persistentService.Load<SaveSettingsData>();
-            if (settingsData == null)
-            {
-                persistentService.Save(new SaveSettingsData()
-                {
-                    MusicOn = true,
-                    SoundOn = true
-                });
-            }
-
-            settingsProvider.IsSoundOn = settingsData?.SoundOn ?? true;
-            settingsProvider.IsMusicOn = settingsData?.MusicOn ?? true;
-
             var eventsData = persistentService.Load<SaveLocalAnalyticsEventsData>();
             if (eventsData == null)
             {

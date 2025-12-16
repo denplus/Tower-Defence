@@ -1,5 +1,4 @@
 ﻿using Cysharp.Threading.Tasks;
-using DG.Tweening;
 using Scripts.Signals_DI.Signals;
 using UnityEngine;
 using UnityEngine.UI;
@@ -7,31 +6,31 @@ using Zenject;
 
 namespace Scripts.View.View
 {
+    [RequireComponent(typeof(CanvasGroup))]
     public class BaseUI : MonoBehaviour
     {
-        [SerializeField] protected CanvasGroup canvasGroup;
-        [SerializeField] protected Button closeBtn;
+        [SerializeField] protected CanvasGroup _canvasGroup;
+        [SerializeField] protected Button _closeBtn;
 
-        protected Sequence Sequence;
-        protected SignalBus SignalBus;
+        private SignalBus _signalBus;
 
         [Inject]
         private void Init(SignalBus bus) =>
-            SignalBus = bus;
+            _signalBus = bus;
 
         protected virtual void Start() =>
-            closeBtn.onClick.AddListener(ClosePopup);
+            _closeBtn?.onClick.AddListener(ClosePopup);
 
         public virtual UniTask ShowPopup() // override to add animations
         {
-            SignalBus.TryFire(new OpenDialogSignal(this, true));
+            _signalBus.TryFire(new OpenDialogSignal(this, true));
             gameObject.SetActive(true);
             return UniTask.CompletedTask;
         }
 
         public virtual UniTask HidePopup() // override to add animations
         {
-            SignalBus.TryFire(new OpenDialogSignal(this, false));
+            _signalBus.TryFire(new OpenDialogSignal(this, false));
             gameObject.SetActive(false);
             return UniTask.CompletedTask;
         }
@@ -43,6 +42,6 @@ namespace Scripts.View.View
             await HidePopup();
 
         protected virtual void OnDestroy() =>
-            closeBtn.onClick.RemoveListener(ClosePopup);
+            _closeBtn?.onClick.RemoveListener(ClosePopup);
     }
 }

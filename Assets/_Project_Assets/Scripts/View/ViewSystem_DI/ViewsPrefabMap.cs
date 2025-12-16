@@ -7,7 +7,7 @@ namespace Scripts.View.ViewSystem_DI
     [CreateAssetMenu(fileName = "ViewsPrefabsMap", menuName = "ProjectData/ViewsPrefabsMap")]
     public class ViewsPrefabMap : ScriptableObject
     {
-        [SerializeField] private List<BaseUI> viewUiPrefabs = new();
-        public IEnumerable<BaseUI> ViewUiPrefabs => viewUiPrefabs;
+        [SerializeField] private List<BaseUI> _viewUiPrefabs = new();
+        public IEnumerable<BaseUI> ViewUiPrefabs => _viewUiPrefabs;
     }
 }

@@ -1,5 +1,4 @@
 using System;
-using Newtonsoft.Json;
 using Scripts.Services.Interfaces;
 using UnityEngine;
 
@@ -15,7 +14,7 @@ namespace Scripts.Services
             try
             {
                 if (PlayerPrefs.HasKey(SavedData<T>()))
-                    return JsonConvert.DeserializeObject<T>(PlayerPrefs.GetString(SavedData<T>()));
+                    return JsonUtility.FromJson<T>(PlayerPrefs.GetString(SavedData<T>()));
             }
             catch (Exception ex)
             {
@@ -28,7 +27,7 @@ namespace Scripts.Services
         {
             try
             {
-                string model = JsonConvert.SerializeObject(data);
+                string model = JsonUtility.ToJson(data);
                 PlayerPrefs.SetString(SavedData<T>(), model);
                 PlayerPrefs.Save(); 
                 return true;
