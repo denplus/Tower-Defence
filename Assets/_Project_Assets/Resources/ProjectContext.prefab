@@ -46,6 +46,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _scriptableObjectInstallers:
   - {fileID: 11400000, guid: 04ad0ba5dc9af484c838fe403d679c6a, type: 2}
+  - {fileID: 11400000, guid: be68162db364ab347b79fe33084cbabe, type: 2}
   _monoInstallers: []
   _installerPrefabs: []
   _parentNewObjectsUnderContext: 1
