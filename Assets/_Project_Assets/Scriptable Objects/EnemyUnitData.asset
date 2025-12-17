@@ -9,9 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: df000456ceef5ee4a83322647c090ad1, type: 3}
-  m_Name: ViewsPrefabsMap
+  m_Script: {fileID: 11500000, guid: c3ff3fbfae3a4db7bd2790ca28c56601, type: 3}
+  m_Name: EnemyUnitData
   m_EditorClassIdentifier: 
-  _viewUiPrefabs:
-  - {fileID: 1649222823160070673, guid: 00e34a4cbdf924c0d8fee7214288eaf7, type: 3}
-  - {fileID: 6431933535405437633, guid: fdaa60ba925ea4ad78e77997673c4c0f, type: 3}
+  value: 5

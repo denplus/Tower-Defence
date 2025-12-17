@@ -926,6 +926,8 @@ GameObject:
   - component: {fileID: 1528096300}
   - component: {fileID: 1528096299}
   - component: {fileID: 1528096298}
+  - component: {fileID: 1528096302}
+  - component: {fileID: 1528096301}
   m_Layer: 0
   m_Name: SceneContext
   m_TagString: Untagged
@@ -977,9 +979,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9789d30f25ef40e2bea203b62c730821, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  spawnPoint: {fileID: 0}
-  inputUIProvider: {fileID: 0}
-  keyboardProvider: {fileID: 0}
+  _spawnPoints: []
+  inputUIProvider: {fileID: 1528096302}
+  keyboardProvider: {fileID: 1528096301}
 --- !u!4 &1528096300
 Transform:
   m_ObjectHideFlags: 0
@@ -995,6 +997,30 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1528096301
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1528096297}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d1dcaf71da9496dbe87cae2f5651bd2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1528096302
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1528096297}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e71fca781ae443fea70d6dd3b3312d1a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1740910489
 GameObject:
   m_ObjectHideFlags: 0

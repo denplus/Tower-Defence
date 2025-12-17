@@ -9,7 +9,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ed95788d5e122e4449411f8acb0a2555, type: 3}
-  m_Name: AllViews Installer
+  m_Script: {fileID: 11500000, guid: df000456ceef5ee4a83322647c090ad1, type: 3}
+  m_Name: ViewsPrefabsMap
   m_EditorClassIdentifier: 
-  viewsPrefabMap: {fileID: 11400000, guid: 87dfc6193a94dc54494784ed01042b26, type: 2}
+  _viewUiPrefabs:
+  - {fileID: 336097650761659084, guid: 00e34a4cbdf924c0d8fee7214288eaf7, type: 3}
+  - {fileID: 6733459827914734237, guid: fdaa60ba925ea4ad78e77997673c4c0f, type: 3}

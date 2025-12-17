@@ -1,29 +1,27 @@
-﻿using System.Collections.Generic;
-using Scripts.Data;
-using Scripts.Data.Saves;
-using Scripts.Services.Persistence;
+﻿using System;
+using System.Collections.Generic;
 
 namespace Scripts.Services.Analytics
 {
-    public class LocalAnalyticsService : IAnalyticsService
+    public class LocalAnalyticsService : IAnalyticsService, IDisposable
     {
-        private readonly IPersistentService _persistentService;
+        private const string EventLineSeparator = "\n";
+        private string LocalFile = "PathToFile";
 
-        public LocalAnalyticsService(IPersistentService persistentService)
+        public void SendEvent(string eventName, Dictionary<string, string> data)
         {
-            _persistentService = persistentService;
+            var builder = new System.Text.StringBuilder(LocalFile ?? string.Empty);
+            foreach (var parameter in data)
+            {
+                var eventLine = $"{eventName}={parameter.Key};{parameter.Value}{EventLineSeparator}";
+                builder.Append(eventLine);
+            }
+            
+            // TODO: implement save to file 
         }
 
-        public void SendEvent(AnalyticsEventType eventTypeName, Dictionary<string, string> data) =>
-            SendEvent(eventTypeName.ToString(), data);
-
-        private void SendEvent(string eventName, Dictionary<string, string> data)
+        public void Dispose()
         {
-            var eventsData = _persistentService.Load<SaveLocalAnalyticsEventsData>();
-            foreach (var pair in data)
-                eventsData.LocalFile += $"{eventName}={pair.Key};{pair.Value}\n";
-
-            _persistentService.Save(eventsData);
         }
     }
 }

@@ -11,8 +11,6 @@ GameObject:
   - component: {fileID: 9028661940764904768}
   - component: {fileID: 4096016151346316980}
   - component: {fileID: 8074970315246507640}
-  - component: {fileID: 8863226032523366380}
-  - component: {fileID: 8113548073155551425}
   m_Layer: 5
   m_Name: Panel
   m_TagString: Untagged
@@ -79,32 +77,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!225 &8863226032523366380
-CanvasGroup:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4111825817743221753}
-  m_Enabled: 1
-  m_Alpha: 1
-  m_Interactable: 1
-  m_BlocksRaycasts: 1
-  m_IgnoreParentGroups: 0
---- !u!114 &8113548073155551425
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4111825817743221753}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a91e40d51b4cc0b4bb44133fac848f1c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _canvasGroup: {fileID: 8863226032523366380}
-  _closeBtn: {fileID: 3191594171114373945}
 --- !u!1 &4933613472442834642
 GameObject:
   m_ObjectHideFlags: 0
@@ -251,6 +223,8 @@ GameObject:
   - component: {fileID: 6409378474105313371}
   - component: {fileID: 8116687775089096479}
   - component: {fileID: 5706566732668392008}
+  - component: {fileID: 1531155331439203876}
+  - component: {fileID: 336097650761659084}
   m_Layer: 5
   m_Name: LosePopup
   m_TagString: Untagged
@@ -341,6 +315,32 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!225 &1531155331439203876
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8767247216979472048}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
+--- !u!114 &336097650761659084
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8767247216979472048}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a91e40d51b4cc0b4bb44133fac848f1c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _canvasGroup: {fileID: 1531155331439203876}
+  _closeBtn: {fileID: 3191594171114373945}
 --- !u!1001 &4221856867709582659
 PrefabInstance:
   m_ObjectHideFlags: 0

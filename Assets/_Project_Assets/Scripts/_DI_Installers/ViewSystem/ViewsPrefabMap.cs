@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using Scripts.View.UI;
 using UnityEngine;
 
-namespace Scripts.View.ViewSystem_DI
+namespace Scripts._DI_Installers.ViewSystem
 {
     [CreateAssetMenu(fileName = "ViewsPrefabsMap", menuName = "ProjectData/ViewsPrefabsMap")]
     public class ViewsPrefabMap : ScriptableObject

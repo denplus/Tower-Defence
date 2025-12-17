@@ -1,7 +1,7 @@
-﻿using Scripts.View._DI.Signals_DI.Signals;
+﻿using Scripts._DI_Installers.Signals.Signals;
 using Zenject;
 
-namespace Scripts.View._DI.Signals_DI
+namespace Scripts._DI_Installers.Signals
 {
     public class SignalBusInstall
     {

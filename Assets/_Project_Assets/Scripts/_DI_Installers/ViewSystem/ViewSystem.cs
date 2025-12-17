@@ -5,7 +5,7 @@ using Scripts.View.UI;
 using UnityEngine;
 using Zenject;
 
-namespace Scripts.View.ViewSystem_DI
+namespace Scripts._DI_Installers.ViewSystem
 {
     public class ViewSystem
     {
@@ -49,7 +49,7 @@ namespace Scripts.View.ViewSystem_DI
             }
         }
 
-        public UniTask<TView> Get<TView>() where TView : BaseUI
+        private UniTask<TView> Get<TView>() where TView : BaseUI
         {
             return _views.ContainsKey(typeof(TView))
                 ? UniTask.FromResult(GetExisted(typeof(TView)) as TView)
@@ -66,7 +66,6 @@ namespace Scripts.View.ViewSystem_DI
             UniTask<TView> LoadNew()
             {
                 BaseUI prefab = null;
-
                 foreach (BaseUI view in _prefabMap.ViewUiPrefabs)
                 {
                     if (view.GetType() == typeof(TView))
@@ -77,7 +76,10 @@ namespace Scripts.View.ViewSystem_DI
                 }
 
                 if (prefab == null)
-                    throw new Exception($"{GetType().Name}: Failed to find view by '{typeof(TView)}' type in ViewSystem!");
+                {
+                    Debug.LogError($"{GetType().Name}: Failed to find view by '{typeof(TView)}' type in ViewSystem!");
+                    return UniTask.FromResult<TView>(null);
+                }
 
                 try
                 {
@@ -88,14 +90,14 @@ namespace Scripts.View.ViewSystem_DI
                     if (!_views.ContainsKey(view.GetType()))
                         _views.Add(view.GetType(), view);
                     else
-                        throw new Exception($"view with type {view} already exists in Views dictionary");
+                        Debug.LogError($"view with type {view} already exists in Views dictionary");
 
                     return UniTask.FromResult(view);
                 }
                 catch (Exception e)
                 {
                     Debug.LogError(e);
-                    throw;
+                    return UniTask.FromResult<TView>(null);
                 }
             }
         }

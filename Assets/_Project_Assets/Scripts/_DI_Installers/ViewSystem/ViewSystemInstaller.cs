@@ -1,16 +1,16 @@
 using UnityEngine;
 using Zenject;
 
-namespace Scripts.View.ViewSystem_DI
+namespace Scripts._DI_Installers.ViewSystem
 {
     [CreateAssetMenu(fileName = "AllViews", menuName = "Installers/ViewSystem")]
     public class ViewSystemInstaller : ScriptableObjectInstaller<ViewSystemInstaller>
     {
-        [SerializeField] private ViewsPrefabMap viewsPrefabMap = null;
+        [SerializeField] private ViewsPrefabMap _viewsPrefabMap = null;
 
         public override void InstallBindings()
         {
-            Container.Bind<ViewSystem>().ToSelf().AsSingle().WithArguments(viewsPrefabMap);
+            Container.Bind<ViewSystem>().ToSelf().AsSingle().WithArguments(_viewsPrefabMap);
         }
     }
 }

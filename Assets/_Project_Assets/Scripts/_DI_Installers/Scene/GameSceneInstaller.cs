@@ -2,18 +2,18 @@ using Scripts.View.GamePlay.Input;
 using UnityEngine;
 using Zenject;
 
-namespace Scripts.View._DI.Scene_DI
+namespace Scripts._DI_Installers.Scene
 {
     public class GameSceneInstaller : MonoInstaller
     {
-        [SerializeField] private Transform spawnPoint;
+        [SerializeField] private Transform[] _spawnPoints;
         [SerializeField] private InputUIProvider inputUIProvider;
         [SerializeField] private InputKeyboardProvider keyboardProvider;
 
         public override void InstallBindings()
         {
             Container.Bind<IInputProvider>().FromInstance(inputUIProvider);
-            Container.BindInstance(spawnPoint);
+            Container.BindInstance(_spawnPoints);
         }
     }
 }

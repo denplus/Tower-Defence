@@ -1,6 +1,6 @@
 ﻿using Scripts.View.UI;
 
-namespace Scripts.View._DI.Signals_DI.Signals
+namespace Scripts._DI_Installers.Signals.Signals
 {
     public class OpenDialogSignal
     {
