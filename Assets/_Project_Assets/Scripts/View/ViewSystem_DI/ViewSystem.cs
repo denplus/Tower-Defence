@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
-using Scripts.View.View;
+using Scripts.View.UI;
 using UnityEngine;
 using Zenject;
 

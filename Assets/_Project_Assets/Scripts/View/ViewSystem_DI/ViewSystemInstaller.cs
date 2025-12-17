@@ -3,7 +3,7 @@ using Zenject;
 
 namespace Scripts.View.ViewSystem_DI
 {
-    [CreateAssetMenu(fileName = "AllViews", menuName = "Installers/ProjectData/ViewSystem")]
+    [CreateAssetMenu(fileName = "AllViews", menuName = "Installers/ViewSystem")]
     public class ViewSystemInstaller : ScriptableObjectInstaller<ViewSystemInstaller>
     {
         [SerializeField] private ViewsPrefabMap viewsPrefabMap = null;

@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using Scripts.View.View;
+using Scripts.View.UI;
 using UnityEngine;
 
 namespace Scripts.View.ViewSystem_DI

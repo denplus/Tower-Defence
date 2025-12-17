@@ -1,9 +1,8 @@
-using Scripts.Data.Saves;
-using Scripts.Services;
 using Scripts.Services.Analytics;
-using Scripts.Services.Interfaces;
-using Scripts.Signals_DI;
+using Scripts.Services.Persistence;
+using Scripts.Services.SceneManagement;
 using Scripts.Utils;
+using Scripts.View._DI.Signals_DI;
 using Zenject;
 
 namespace Scripts
@@ -19,28 +18,18 @@ namespace Scripts
             IPersistentService persistentService = new PersistentService();
             projContainer.Bind<IPersistentService>().FromInstance(persistentService).AsSingle();
 
-            ISettingsProvider settingsProvider = new SettingsProvider();
-            projContainer.Bind<ISettingsProvider>().FromInstance(settingsProvider).AsSingle();
-
-            IAnalyticsService analyticsService = new LocalAnalyticsService(persistentService);
+            IAnalyticsService analyticsService =
+#if FIREBASE_ANALYTICS
+                new FirebaseAnalyticsService();
+#else
+                new LocalAnalyticsService(persistentService);
+#endif
             projContainer.Bind<IAnalyticsService>().FromInstance(analyticsService).AsSingle();
-            // projContainer.BindInterfacesAndSelfTo<FirebaseAnalyticsService>().AsSingle(); // TODO: uncomment when Firebase solution will be ready
 
             ISceneService sceneService = new SceneService();
             projContainer.Bind<ISceneService>().FromInstance(sceneService).AsSingle();
 
-            SetSaveDefaultValue(persistentService, settingsProvider);
-            
             sceneService.LoadSceneWithUnity(Const.SceneNames.Scenes.MainScene);
-        }
-
-        private void SetSaveDefaultValue(IPersistentService persistentService, ISettingsProvider settingsProvider)
-        {
-            var eventsData = persistentService.Load<SaveLocalAnalyticsEventsData>();
-            if (eventsData == null)
-            {
-                persistentService.Save(new SaveLocalAnalyticsEventsData());
-            }
         }
     }
 }

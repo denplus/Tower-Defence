@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using Scripts.Data;
 using Scripts.Data.Saves;
-using Scripts.Services.Interfaces;
+using Scripts.Services.Persistence;
 
 namespace Scripts.Services.Analytics
 {

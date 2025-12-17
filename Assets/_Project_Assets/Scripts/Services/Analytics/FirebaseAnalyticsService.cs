@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using Scripts.Data;
-using Scripts.Services.Interfaces;
 
 namespace Scripts.Services.Analytics
 {
