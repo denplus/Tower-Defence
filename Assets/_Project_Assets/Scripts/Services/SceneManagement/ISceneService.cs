@@ -6,7 +6,7 @@ namespace Scripts.Services.SceneManagement
 {
     public interface ISceneService
     {
-        UniTask LoadSceneWithUnity(Const.SceneNames.Scenes sceneName, LoadSceneMode sceneMode = LoadSceneMode.Single);
-        UniTask UnloadSceneWithUnity(Const.SceneNames.Scenes sceneName);
+        UniTask LoadSceneWithUnity(Const.Scenes sceneName, LoadSceneMode sceneMode = LoadSceneMode.Single);
+        UniTask UnloadSceneWithUnity(Const.Scenes sceneName);
     }
 }

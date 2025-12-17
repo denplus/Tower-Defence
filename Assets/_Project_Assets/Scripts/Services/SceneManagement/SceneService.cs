@@ -7,13 +7,13 @@ namespace Scripts.Services.SceneManagement
 {
     public class SceneService : ISceneService
     {
-        public UniTask LoadSceneWithUnity(Const.SceneNames.Scenes sceneName, LoadSceneMode sceneMode = LoadSceneMode.Single)
+        public UniTask LoadSceneWithUnity(Const.Scenes sceneName, LoadSceneMode sceneMode = LoadSceneMode.Single)
         {
             SceneManager.LoadScene(sceneName.ToString(), sceneMode);
             return UniTask.CompletedTask;
         }
 
-        public async UniTask UnloadSceneWithUnity(Const.SceneNames.Scenes sceneName)
+        public async UniTask UnloadSceneWithUnity(Const.Scenes sceneName)
         {
             AsyncOperation async = SceneManager.UnloadSceneAsync(sceneName.ToString());
             while (async is { isDone: false })

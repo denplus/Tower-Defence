@@ -1,14 +1,17 @@
 namespace Scripts.Utils
 {
-    public abstract class Const
+    public class Const
     {
-        public abstract class SceneNames
+        public enum Scenes
         {
-            public enum Scenes
-            {
-                None = -1,
-                MainScene,
-            }
+            None = -1,
+            MainScene,
+        }
+        
+        public enum EnemyTypes
+        {
+            SimpleCreep = 0,
+            HeavyCreep
         }
     }
 }

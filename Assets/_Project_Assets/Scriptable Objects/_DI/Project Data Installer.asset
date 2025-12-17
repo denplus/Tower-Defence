@@ -12,4 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc96b04347e04941b2619fe69bc0c2b4, type: 3}
   m_Name: Project Data Installer
   m_EditorClassIdentifier: 
-  _enemyUnitData: {fileID: 11400000, guid: fbfd8639713b69840b79d991eab975ed, type: 2}
+  _enemySpawningData: {fileID: 11400000, guid: a574941fcb74e1541b02c5763acb85e5, type: 2}
+  _gameUnitData: {fileID: 11400000, guid: 2c91d580afac8ce449b643cee16ca273, type: 2}

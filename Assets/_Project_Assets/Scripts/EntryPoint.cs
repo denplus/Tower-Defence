@@ -28,7 +28,7 @@ namespace Scripts
             finally
             {
                 InitServices();
-                await _sceneService.LoadSceneWithUnity(Const.SceneNames.Scenes.MainScene);
+                await _sceneService.LoadSceneWithUnity(Const.Scenes.MainScene);
             }
         }
 

@@ -1,4 +1,4 @@
-using Scripts.Data.Units;
+using Scripts.Data.UnitsSpawning;
 using UnityEngine;
 using Zenject;
 
@@ -7,11 +7,10 @@ namespace Scripts.Services.UnitFactory
     public class UnitFactoryService : IUnitFactoryService
     {
         [Inject] private DiContainer _container;
-        [Inject] private EnemyUnitData _enemyUnitData;
+        [Inject] private EnemySpawningData _enemySpawningData;
 
         public T TryGetUnit<T>() where T : Object
         {
-            _enemyUnitData.value = 10;
             
             return null;
         }
