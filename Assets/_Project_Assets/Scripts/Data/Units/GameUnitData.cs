@@ -8,6 +8,7 @@ namespace Scripts.Data.Units
     public class GameUnitData : ScriptableObject
     {
         [SerializedDictionary("EnemyType", "EnemyData")] public SerializedDictionary<Const.EnemyTypes, EnemyData> EnemiesData;
-        [SerializedDictionary("EnemyType", "EnemyData")] public SerializedDictionary<Const.TurretTypes, TurretData> TurretsData;
+        [SerializedDictionary("TurretType", "TurretsData")] public SerializedDictionary<Const.TurretTypes, TurretData> TurretsData;
+        [SerializedDictionary("ProjectileType", "ProjectileData")] public SerializedDictionary<Const.ProjectileTypes, ProjectileData> ProjectilesData;
     }
 }

@@ -1,3 +1,5 @@
+using Scripts.Data.Units;
+using Scripts.Data.Units.Interfaces;
 using Scripts.View.GamePlay.Creep;
 using UnityEngine;
 
@@ -7,13 +9,15 @@ namespace Scripts.View.GamePlay.UnitBehaviour
     {
         private readonly PlayerCampMono _playerCamp;
         private readonly SpawnPointsMono _spawnPoints;
+        private readonly IEnemyData _unitData;
         
         private Transform _cachedTransform;
 
-        public SimpleCreepBehavior(PlayerCampMono playerCamp, SpawnPointsMono spawnPoints)
+        public SimpleCreepBehavior(PlayerCampMono playerCamp, SpawnPointsMono spawnPoints, IEnemyData unitData)
         {
             _playerCamp = playerCamp;
             _spawnPoints = spawnPoints;
+            _unitData = unitData;
         }
        
         public void OnSpawn(CreepMono view)
@@ -27,7 +31,7 @@ namespace Scripts.View.GamePlay.UnitBehaviour
 
         public void Tick(CreepMono view, float dt)
         {
-            view.transform.position = Vector3.MoveTowards(view.transform.position, _playerCamp.transform.position, dt);
+            view.transform.position = Vector3.MoveTowards(view.transform.position, _playerCamp.transform.position, dt * _unitData.Speed);
         }
 
         public void OnDespawn(CreepMono view)

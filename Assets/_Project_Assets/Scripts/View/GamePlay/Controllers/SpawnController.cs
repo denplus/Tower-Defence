@@ -1,6 +1,7 @@
 using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
+using Scripts.Data.Units;
 using Scripts.Data.UnitsSpawning;
 using Scripts.Data.UnitsSpawning.Interfaces;
 using Scripts.Services.GameUnitsTypes;
@@ -17,15 +18,18 @@ namespace Scripts.View.GamePlay.Controllers
         private readonly IEnemyWavesData _waveData;
         private readonly PlayerCampMono _playerCamp;
         private readonly SpawnPointsMono _spawnPoints;
+        private readonly GameUnitData _gameUnitData;
         private readonly IUnitFactoryService _unitFactoryService;
 
         [Inject]
-        public SpawnController(IUnitFactoryService unitFactoryService, IEnemyWavesData waveData, PlayerCampMono playerCamp, SpawnPointsMono spawnPoints)
+        public SpawnController(IUnitFactoryService unitFactoryService, IEnemyWavesData waveData, PlayerCampMono playerCamp,
+            SpawnPointsMono spawnPoints, GameUnitData gameUnitData)
         {
             _unitFactoryService = unitFactoryService;
             _waveData = waveData;
             _playerCamp = playerCamp;
             _spawnPoints = spawnPoints;
+            _gameUnitData = gameUnitData;
         }
 
         public async UniTask Spawn(CancellationToken destroyCancellationToken)
@@ -51,21 +55,22 @@ namespace Scripts.View.GamePlay.Controllers
                 acc += unitData.AppearanceChance;
                 if (!(chance < acc))
                     continue;
-              
-                SimpleCreepBehavior simpleCreepBehavior = new SimpleCreepBehavior(_playerCamp, _spawnPoints);
-                switch (unitData.EnemyType) 
+
+                // for simplicity, I attach the similar behavior for all creeps, but you can set HeavyCreepBehavior 
+                SimpleCreepBehavior simpleCreepBehavior = new SimpleCreepBehavior(_playerCamp, _spawnPoints, _gameUnitData.EnemiesData[unitData.EnemyType]);
+                switch (unitData.EnemyType)
                 {
                     case Const.EnemyTypes.HeavyCreep:
                     {
-                        CreepMono heavyCreep = _unitFactoryService.TryGetUnit<CreepMono>(typeof(HeavyCreep));
-                        heavyCreep.SetBehavior(simpleCreepBehavior); // for simplicity attach the similar behavior for creeps, but you can set HeavyCreepBehavior here 
+                        if (_unitFactoryService.TryGetUnit(typeof(HeavyCreep), out CreepMono heavyCreep))
+                            heavyCreep.SetBehavior(simpleCreepBehavior);
                     }
                         break;
                     case Const.EnemyTypes.SimpleCreep:
                     default:
                     {
-                        CreepMono simpleCreep = _unitFactoryService.TryGetUnit<CreepMono>(typeof(SimpleCreep));
-                        simpleCreep.SetBehavior(simpleCreepBehavior);
+                        if (_unitFactoryService.TryGetUnit(typeof(SimpleCreep), out CreepMono simpleCreep))
+                            simpleCreep.SetBehavior(simpleCreepBehavior);
                     }
                         break;
                 }

@@ -8,5 +8,6 @@ namespace Scripts.Data.Units.Interfaces
         int Health { get; }
         int AttackPower { get; }
         GameObject Prefab { get; }
+        int RewardForKill { get; }
     }
 }

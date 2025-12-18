@@ -10,5 +10,6 @@ namespace Scripts.Data.Units
         [field: SerializeField] public int Health { get; private set; }
         [field: SerializeField] public int AttackPower { get; private set; }
         [field: SerializeField] public GameObject Prefab { get; private set; }
+        [field: SerializeField] public int RewardForKill { get; private set; }
     }
 }

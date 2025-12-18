@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 763839961059138277}
   - component: {fileID: 1689525373345894063}
   - component: {fileID: 7113203611372976382}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Arm-left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -117,7 +117,7 @@ GameObject:
   - component: {fileID: 5380892298059417557}
   - component: {fileID: 8638702431927122547}
   - component: {fileID: 2556252511895601288}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -222,7 +222,7 @@ GameObject:
   - component: {fileID: 6489482250750702878}
   - component: {fileID: 975460476813139588}
   - component: {fileID: 892808032889617147}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Arm-right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -325,7 +325,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5457504421431540620}
   - component: {fileID: 3277687531101117082}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Creep-heavy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -373,7 +373,7 @@ GameObject:
   - component: {fileID: 7303887018993039959}
   - component: {fileID: 1819761521086480956}
   - component: {fileID: 4711227522027800065}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -481,6 +481,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: HealthBar
+      objectReference: {fileID: 0}
+    - target: {fileID: 1828168776416677150, guid: a9a58bc081d454543abe3687007394b7,
+        type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 2324235646481156720, guid: a9a58bc081d454543abe3687007394b7,
         type: 3}

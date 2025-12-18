@@ -12,8 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b53efa0c09742a898d4c6a90cd980ae, type: 3}
   m_Name: Simple Creep Data
   m_EditorClassIdentifier: 
-  <Speed>k__BackingField: 5
+  <Speed>k__BackingField: 2
   <Health>k__BackingField: 5
   <AttackPower>k__BackingField: 1
   <Prefab>k__BackingField: {fileID: 6062474898863262898, guid: cc1690cde1bfb49158f54df1062eaf1a,
     type: 3}
+  <RewardForKill>k__BackingField: 5

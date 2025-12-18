@@ -4,8 +4,8 @@ namespace Scripts._DI_Installers.Signals.Signals
 {
     public class OpenDialogSignal
     {
-        public readonly BaseUI Dialog;
-        public readonly bool IsOpen;
+        public BaseUI Dialog { get; private set; }
+        public bool IsOpen { get; private set; }
 
         public OpenDialogSignal(BaseUI dialog, bool isOpen)
         {

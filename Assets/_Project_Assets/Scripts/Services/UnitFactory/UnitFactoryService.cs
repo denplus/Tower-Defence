@@ -19,20 +19,17 @@ namespace Scripts.View.GamePlay.UnitFactory
         {
             _unitMap.TryAdd(typeof(SimpleCreep), AddPool(gameUnitData.EnemiesData[Const.EnemyTypes.SimpleCreep].Prefab, 64));
             _unitMap.TryAdd(typeof(HeavyCreep), AddPool(gameUnitData.EnemiesData[Const.EnemyTypes.HeavyCreep].Prefab, 64));
+                
+            _unitMap.TryAdd(typeof(SimpleTurret), AddPool(gameUnitData.TurretsData[Const.TurretTypes.Simple].Prefab, 8));
+            _unitMap.TryAdd(typeof(SlowDownTurret), AddPool(gameUnitData.TurretsData[Const.TurretTypes.SlowDown].Prefab, 8));
+            
+            _unitMap.TryAdd(typeof(SimpleProjectile), AddPool(gameUnitData.ProjectilesData[Const.ProjectileTypes.Simple].Prefab, 64));
         }
-
-        public T TryGetUnit<T>(Type type, Vector3 position, Quaternion rotation, Transform parent = null) where T : MonoBehaviour
+        
+        public bool TryGetUnit<T>(Type type, out T comp) where T : MonoBehaviour
         {
             var inst = _unitMap[type].Get();
-            inst.transform.SetParent(parent, worldPositionStays: false);
-            inst.transform.SetPositionAndRotation(position, rotation);
-            return inst.TryGetComponent<T>(out var comp) ? comp : null;
-        }
-
-        public T TryGetUnit<T>(Type type) where T : MonoBehaviour
-        {
-            var inst = _unitMap[type].Get();
-            return inst.TryGetComponent<T>(out var comp) ? comp : null;
+            return inst.TryGetComponent(out comp);
         }
 
         public void Release(Type type, GameObject obj)
@@ -40,7 +37,7 @@ namespace Scripts.View.GamePlay.UnitFactory
             _unitMap[type].Release(obj);
         }
 
-        private IObjectPool<GameObject> AddPool(GameObject prefab, int defaultCapacity = 32, int maxSize = 256, bool collectionCheck = true)
+        private IObjectPool<GameObject> AddPool(GameObject prefab, int defaultCapacity = 32, int maxSize = 128, bool collectionCheck = true)
         {
             return new ObjectPool<GameObject>(
                 createFunc: () =>
@@ -53,7 +50,8 @@ namespace Scripts.View.GamePlay.UnitFactory
                 actionOnRelease: inst => inst.gameObject.SetActive(false),
                 actionOnDestroy: inst =>
                 {
-                    if (inst) UnityEngine.Object.Destroy(inst.gameObject);
+                    if (inst)
+                        UnityEngine.Object.Destroy(inst.gameObject);
                 },
                 collectionCheck: collectionCheck,
                 defaultCapacity: defaultCapacity,
