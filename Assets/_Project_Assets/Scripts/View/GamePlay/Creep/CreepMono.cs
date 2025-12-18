@@ -1,8 +1,9 @@
+using Scripts.View.GamePlay.UnitBehaviour;
 using UnityEngine;
 
 namespace Scripts.View.GamePlay.Creep
 {
-    public class CreepMono : MonoBehaviour, IBehaviorSetter<CreepMono>
+    public class CreepMono : MonoBehaviour
     {
         private IBehavior<CreepMono> _behavior;
 
@@ -13,10 +14,10 @@ namespace Scripts.View.GamePlay.Creep
         }
 
         private void Update() => 
-            _behavior.Tick(this, Time.deltaTime);
+            _behavior?.Tick(this, Time.deltaTime);
 
         private void OnDisable() => 
-            _behavior.OnDespawn(this);
+            _behavior?.OnDespawn(this);
 
        
     }

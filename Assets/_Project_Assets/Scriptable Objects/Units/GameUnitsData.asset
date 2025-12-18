@@ -21,6 +21,6 @@ MonoBehaviour:
   TurretsData:
     _serializedList:
     - Key: 0
-      Value: {fileID: 0}
+      Value: {fileID: 11400000, guid: d6e0bfca32f4aee46b55707b64b27ae0, type: 2}
     - Key: 1
-      Value: {fileID: 0}
+      Value: {fileID: 11400000, guid: d6e0bfca32f4aee46b55707b64b27ae0, type: 2}

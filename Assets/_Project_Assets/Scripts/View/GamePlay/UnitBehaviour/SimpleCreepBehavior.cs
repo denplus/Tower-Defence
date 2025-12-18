@@ -1,6 +1,8 @@
-namespace Scripts.View.GamePlay.Creep.Controllers
+using Scripts.View.GamePlay.Creep;
+
+namespace Scripts.View.GamePlay.UnitBehaviour
 {
-    public class HeavyCreepController : IBehavior<CreepMono>
+    public class SimpleCreepBehavior : IBehavior<CreepMono>
     {
         public void OnSpawn(CreepMono view)
         {

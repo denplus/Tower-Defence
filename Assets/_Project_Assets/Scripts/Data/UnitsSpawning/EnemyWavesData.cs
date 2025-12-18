@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Scripts.Data.UnitsSpawning
 {
     [CreateAssetMenu(fileName = "EnemyWavesData", menuName = "ProjectData/EnemyWavesData", order = 0)]
-    public class EnemySpawningData : ScriptableObject, IEnemySpawningData
+    public class EnemyWavesData : ScriptableObject, IEnemyWavesData
     {
         [SerializeField] private List<WaveData> _wavesData;
 

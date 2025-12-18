@@ -1,4 +1,4 @@
-namespace Scripts.View.GamePlay
+namespace Scripts.View.GamePlay.UnitBehaviour
 {
     public interface IBehavior<in TView>
     {
