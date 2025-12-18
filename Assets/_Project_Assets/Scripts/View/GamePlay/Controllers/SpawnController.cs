@@ -25,7 +25,7 @@ namespace Scripts.View.GamePlay.Controllers
             simpleCreep.SetBehavior(new SimpleCreepBehavior());
             
             CreepMono heavyCreep = _unitFactoryService.TryGetUnit<CreepMono>(typeof(HeavyCreep));
-            heavyCreep.SetBehavior(new HeavyCreepBehavior());
+            heavyCreep.SetBehavior(new SimpleCreepBehavior()); // for simplicity attach the same behaviour for creeps, but you can set HeavyCreepBehavior here 
         }
     }
 }
