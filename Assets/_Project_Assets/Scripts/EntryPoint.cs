@@ -1,11 +1,13 @@
 using System;
 using Cysharp.Threading.Tasks;
 using Scripts._DI_Installers.Signals;
+using Scripts.Data.Units;
 using Scripts.Services.Analytics;
 using Scripts.Services.Persistence;
 using Scripts.Services.SceneManagement;
-using Scripts.Services.UnitFactory;
 using Scripts.Utils;
+using Scripts.View.GamePlay.Creep;
+using Scripts.View.GamePlay.Creep.Controllers;
 using Zenject;
 
 namespace Scripts
@@ -14,6 +16,13 @@ namespace Scripts
     {
         private ISceneService _sceneService;
         private IPersistentService _persistentService;
+        private GameUnitData _gameUnitData;
+
+        [Inject]
+        private void Construct(GameUnitData gameUnitData)
+        {
+            _gameUnitData = gameUnitData;
+        }
 
         public override async void InstallBindings()
         {
@@ -38,12 +47,18 @@ namespace Scripts
             SignalBusInstall _ = new SignalBusInstall(projContainer);
 
             projContainer.Bind<IPersistentService>().To<PersistentService>().AsSingle();
-            projContainer.Bind<IUnitFactoryService>().To<UnitFactoryService>().AsSingle();
 
+            SetupPools();
             SetupAnalyticsProvider(projContainer);
 
             _sceneService = new SceneService();
             projContainer.Bind<ISceneService>().FromInstance(_sceneService).AsSingle();
+        }
+
+        private void SetupPools()
+        {
+            new PooledPrefabFactory<CreepMono, CreepMono>(_gameUnitData.EnemiesData[Const.EnemyTypes.SimpleCreep].Prefab, new SimpleCreepController());
+            new PooledPrefabFactory<CreepMono, CreepMono>(_gameUnitData.EnemiesData[Const.EnemyTypes.HeavyCreep].Prefab, new HeavyCreepController());
         }
 
         private async UniTask TryGetConfigs()

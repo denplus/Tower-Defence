@@ -9,9 +9,6 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3b53efa0c09742a898d4c6a90cd980ae, type: 3}
-  m_Name: Heavy Creep Data
+  m_Script: {fileID: 11500000, guid: 8dc2428e657e4c0089c4774997141a71, type: 3}
+  m_Name: TurretData
   m_EditorClassIdentifier: 
-  <Speed>k__BackingField: 7
-  <Health>k__BackingField: 10
-  <AttackPower>k__BackingField: 3

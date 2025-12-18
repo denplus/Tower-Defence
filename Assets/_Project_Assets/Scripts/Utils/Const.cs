@@ -13,5 +13,11 @@ namespace Scripts.Utils
             SimpleCreep = 0,
             HeavyCreep
         }
+        
+        public enum TurretTypes
+        {
+            Simple = 0,
+            SlowDown
+        }
     }
 }

@@ -7,6 +7,7 @@ namespace Scripts.Data.Units
     [CreateAssetMenu(fileName = "GameUnitsData", menuName = "ProjectData/GameUnitsData", order = 0)]
     public class GameUnitData : ScriptableObject
     {
-        [SerializedDictionary("EnemyType", "EnemyData")] public SerializedDictionary<Const.EnemyTypes, UnitData> UnitsData;
+        [SerializedDictionary("EnemyType", "EnemyData")] public SerializedDictionary<Const.EnemyTypes, EnemyData> EnemiesData;
+        [SerializedDictionary("EnemyType", "EnemyData")] public SerializedDictionary<Const.TurretTypes, TurretData> TurretsData;
     }
 }

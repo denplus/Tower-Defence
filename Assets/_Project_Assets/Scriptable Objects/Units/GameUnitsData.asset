@@ -12,9 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 256e838de91147a594304431ff937d12, type: 3}
   m_Name: GameUnitsData
   m_EditorClassIdentifier: 
-  UnitsData:
+  EnemiesData:
     _serializedList:
     - Key: 0
       Value: {fileID: 11400000, guid: 0a843efc0480dad4aaef3da18c4c97d1, type: 2}
     - Key: 1
       Value: {fileID: 11400000, guid: ce503816c263317498247a37a94aebfb, type: 2}
+  TurretsData:
+    _serializedList:
+    - Key: 0
+      Value: {fileID: 0}
+    - Key: 1
+      Value: {fileID: 0}
