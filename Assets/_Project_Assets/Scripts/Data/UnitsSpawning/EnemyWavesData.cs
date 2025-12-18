@@ -7,8 +7,6 @@ namespace Scripts.Data.UnitsSpawning
     [CreateAssetMenu(fileName = "EnemyWavesData", menuName = "ProjectData/EnemyWavesData", order = 0)]
     public class EnemyWavesData : ScriptableObject, IEnemyWavesData
     {
-        [SerializeField] private List<WaveData> _wavesData;
-
-        public IEnumerable<WaveData> WavesData => _wavesData;
+        [field: SerializeField] public List<WaveData> WavesData { get; private set; }
     }
 }

@@ -164,6 +164,7 @@ GameObject:
   m_Component:
   - component: {fileID: 166946793}
   - component: {fileID: 166946794}
+  - component: {fileID: 166946795}
   m_Layer: 0
   m_Name: SpawnController
   m_TagString: Untagged
@@ -198,6 +199,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce2d4b90e5a3413a8d9434f47cd12b42, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &166946795
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 166946791}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 942a905bcc824fa29dddaafe06002495, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _spawnPoints:
+  - {fileID: 1431058236}
+  - {fileID: 2664209775385113903}
+  - {fileID: 266367352}
+  - {fileID: 1252222132}
 --- !u!1001 &266367351
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -793,6 +811,18 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1233108153}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1233108155 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3120291269167801736, guid: 458d7fbe6b08d464f9bbc0ea868876a4,
+    type: 3}
+  m_PrefabInstance: {fileID: 1233108153}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 653d70d354fe420f8af1d2a4b1f70064, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1246769365
 GameObject:
   m_ObjectHideFlags: 0
@@ -1065,7 +1095,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9789d30f25ef40e2bea203b62c730821, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _spawnPoints: []
+  _spawnPoints: {fileID: 166946795}
+  _playerCamp: {fileID: 1233108155}
 --- !u!4 &1528096300
 Transform:
   m_ObjectHideFlags: 0

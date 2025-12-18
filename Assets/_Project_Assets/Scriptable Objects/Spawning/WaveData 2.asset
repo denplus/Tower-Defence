@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <CreepsMaxAmountPerWave>k__BackingField: 30
   <CreepSpawnDelay>k__BackingField: 2
-  _waveUnits:
+  <WaveUnits>k__BackingField:
   - EnemyType: 0
-    AppearanceChance: 0.8
+    AppearanceChance: 0.75
   - EnemyType: 1
-    AppearanceChance: 0.2
+    AppearanceChance: 0.25

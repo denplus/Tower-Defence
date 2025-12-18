@@ -4,6 +4,6 @@ namespace Scripts.Data.UnitsSpawning.Interfaces
 {
     public interface IEnemyWavesData
     {
-        IEnumerable<WaveData> WavesData { get; }
+        List<WaveData> WavesData { get; }
     }
 }

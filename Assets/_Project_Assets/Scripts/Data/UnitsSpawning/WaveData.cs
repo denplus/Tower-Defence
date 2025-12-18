@@ -11,9 +11,7 @@ namespace Scripts.Data.UnitsSpawning
     {
         [field: SerializeField] public int CreepsMaxAmountPerWave { get; private set; }
         [field: SerializeField] public int CreepSpawnDelay { get; private set; }
-        [SerializeField] private List<WaveUnitData> _waveUnits;
-
-        public IEnumerable<WaveUnitData> WaveUnits => _waveUnits;
+        [field: SerializeField] public List<WaveUnitData> WaveUnits { get; private set; }
 
         [Serializable]
         public class WaveUnitData

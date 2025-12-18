@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c3ff3fbfae3a4db7bd2790ca28c56601, type: 3}
   m_Name: EnemyWavesData
   m_EditorClassIdentifier: 
-  _wavesData:
+  <WavesData>k__BackingField:
   - {fileID: 11400000, guid: 9856781981364bc46adfab52934afc66, type: 2}
   - {fileID: 11400000, guid: 0727a16ccc93a1b4d966312d69f10cd8, type: 2}
   - {fileID: 11400000, guid: d2c08d3b127583e43981384222d8c312, type: 2}

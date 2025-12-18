@@ -6,6 +6,6 @@ namespace Scripts.Data.UnitsSpawning.Interfaces
     {
         int CreepsMaxAmountPerWave { get;  }
         int CreepSpawnDelay { get;  }
-        IEnumerable<WaveData.WaveUnitData> WaveUnits { get;  }
+        List<WaveData.WaveUnitData> WaveUnits { get;  }
     }
 }

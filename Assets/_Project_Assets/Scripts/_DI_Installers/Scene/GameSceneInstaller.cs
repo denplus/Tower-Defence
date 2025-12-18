@@ -8,11 +8,13 @@ namespace Scripts._DI_Installers.Scene
 {
     public class GameSceneInstaller : MonoInstaller
     {
-        [SerializeField] private Transform[] _spawnPoints;
+        [SerializeField] private SpawnPointsMono _spawnPoints;
+        [SerializeField] private PlayerCampMono _playerCamp;
 
         public override void InstallBindings()
         {
             Container.BindInstance(_spawnPoints);
+            Container.BindInstance(_playerCamp);
             
             Container.BindInterfacesAndSelfTo<SpawnController>().AsSingle();
             
