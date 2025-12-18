@@ -1,7 +1,7 @@
 using UnityEngine;
 using Zenject;
 
-namespace Scripts._DI_Installers.ViewSystem
+namespace Scripts.View.Installers
 {
     [CreateAssetMenu(fileName = "AllViews", menuName = "Installers/ViewSystem")]
     public class ViewSystemInstaller : ScriptableObjectInstaller<ViewSystemInstaller>
@@ -10,7 +10,7 @@ namespace Scripts._DI_Installers.ViewSystem
 
         public override void InstallBindings()
         {
-            Container.Bind<ViewSystem>().ToSelf().AsSingle().WithArguments(_viewsPrefabMap);
+            Container.Bind<View.Installers.ViewSystem>().ToSelf().AsSingle().WithArguments(_viewsPrefabMap);
         }
     }
 }

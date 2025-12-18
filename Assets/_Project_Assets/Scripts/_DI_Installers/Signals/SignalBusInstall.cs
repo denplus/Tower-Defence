@@ -9,8 +9,8 @@ namespace Scripts._DI_Installers.Signals
         {
             SignalBusInstaller.Install(container);
 
-            container.DeclareSignal<OpenDialogSignal>();
             container.DeclareSignal<BalanceChangedSignal>();
+            container.DeclareSignal<GameRestartSignal>();
         }
     }
 }

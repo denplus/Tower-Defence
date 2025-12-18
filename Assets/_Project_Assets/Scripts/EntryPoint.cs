@@ -1,13 +1,10 @@
 using System;
 using Cysharp.Threading.Tasks;
 using Scripts._DI_Installers.Signals;
-using Scripts.Data.Units;
 using Scripts.Services.Analytics;
 using Scripts.Services.Persistence;
 using Scripts.Services.SceneManagement;
 using Scripts.Utils;
-using Scripts.View.GamePlay.Creep;
-using Scripts.View.GamePlay.UnitBehaviour;
 using Scripts.View.GamePlay.UnitFactory;
 using Zenject;
 

@@ -4,7 +4,7 @@ using Scripts.View.GamePlay.Input;
 using UnityEngine;
 using Zenject;
 
-namespace Scripts._DI_Installers.Scene
+namespace Scripts.View.Installers
 {
     public class GameSceneInstaller : MonoInstaller
     {

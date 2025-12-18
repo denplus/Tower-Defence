@@ -5,7 +5,7 @@ using Scripts.View.UI;
 using UnityEngine;
 using Zenject;
 
-namespace Scripts._DI_Installers.ViewSystem
+namespace Scripts.View.Installers
 {
     public class ViewSystem
     {
