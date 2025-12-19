@@ -1,6 +1,5 @@
 using Scripts.View.GamePlay;
 using Scripts.View.GamePlay.Controllers;
-using Scripts.View.GamePlay.Input;
 using Scripts.View.UI;
 using Zenject;
 
@@ -14,9 +13,10 @@ namespace Scripts.View.Installers
             Container.Bind<PlayerCampMono>().FromComponentInHierarchy().AsSingle();
             
             Container.BindInterfacesAndSelfTo<SpawnController>().AsSingle();
+            Container.BindInterfacesAndSelfTo<TurretBuildController>().AsSingle();
             
+            Container.Bind<TurretBuilderMono>().FromComponentInHierarchy().AsSingle();
             Container.Bind<EnemySpawnerMono>().FromComponentInHierarchy().AsSingle();
-            Container.Bind<InputProvider>().FromComponentInHierarchy().AsSingle();
             Container.Bind<ManagerUI>().FromComponentInHierarchy().AsSingle();
         }
     }

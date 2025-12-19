@@ -22,6 +22,7 @@ namespace Scripts.View.GamePlay
 
         private const int AttackRadius = 15; // TODO: Move "magic number" to configs
         private const int MaxHealth = 15; // TODO: Move "magic number" to configs
+        private const float AttackDelay = 0.5f; // TODO: Move "magic number" to configs
         private readonly Collider[] _colliders = new Collider[64];
 
         private WaitForSeconds _wait;
@@ -31,7 +32,7 @@ namespace Scripts.View.GamePlay
         private void Start()
         {
             _enemyMask = LayerMask.GetMask("Enemy");
-            _wait = new WaitForSeconds(0.5f); // TODO: Move "magic number" to configs
+            _wait = new WaitForSeconds(AttackDelay); 
 
             _healthUnit.Init(MaxHealth);
 
@@ -48,6 +49,8 @@ namespace Scripts.View.GamePlay
 
                 if (Physics.OverlapSphereNonAlloc(transform.position, AttackRadius, _colliders, _enemyMask, QueryTriggerInteraction.Ignore) > 0)
                 {
+                    // TODO: implement sort by distance
+                    
                     foreach (var enemyCollider in _colliders)
                     {
                         if (enemyCollider != null && MonoUtil.TryGetComponentInParent(enemyCollider.gameObject, out CreepMono creepMono))

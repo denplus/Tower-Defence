@@ -4,7 +4,6 @@ using Cysharp.Threading.Tasks;
 using Scripts._DI_Installers.Signals.Signals;
 using Scripts.Data.Units;
 using Scripts.Data.Units.Interfaces;
-using Scripts.Data.UnitsSpawning;
 using Scripts.Data.UnitsSpawning.Interfaces;
 using Scripts.Utils;
 using Scripts.View.GamePlay.Creep;
@@ -47,15 +46,15 @@ namespace Scripts.View.GamePlay.Controllers
 
         private async UniTask Spawn(EnemyWaveСompleteSignal signal)
         {
-            IWaveData wave = _waveData.WavesData[signal.WaveNumber];
-            if (wave != null)
+            if (signal.WaveNumber < _waveData.WavesData.Count)
             {
+                IWaveData wave = _waveData.WavesData[signal.WaveNumber];
                 for (int i = 0; i < wave.CreepsMaxAmountPerWave; i++)
                 {
                     SpawnEnemy(wave);
                     await UniTask.Delay(TimeSpan.FromSeconds(wave.CreepSpawnDelay), cancellationToken: _cancellationToken);
                 }
-            
+
                 _signalBus.TryFire(new EnemyWaveСompleteSignal(signal.WaveNumber + 1));
             }
             else
@@ -64,7 +63,6 @@ namespace Scripts.View.GamePlay.Controllers
             }
         }
 
-        // TODO: refactor, because with enemy types grow this method will also grow
         private void SpawnEnemy(IWaveData wave)
         {
             float chance = UnityEngine.Random.value;
@@ -77,28 +75,22 @@ namespace Scripts.View.GamePlay.Controllers
                 {
                     IEnemyData enemyData = _gameUnitData.EnemiesData[unitData.Enemy];
                     SimpleCreepBehavior simpleCreepBehavior = new SimpleCreepBehavior(_playerCamp, _spawnPoints, enemyData);
+                    string enemyType = GetEnemyType(unitData.Enemy);
                     
-                    switch (unitData.Enemy)
-                    {
-                        case Const.Enemy.HeavyCreep:
-                        {
-                            // for simplicity, I attach the similar behavior for all creeps
-                            if (_unitFactoryService.TrySpawnUnit(nameof(Const.Enemy.HeavyCreep), out CreepMono heavyCreep)) 
-                                heavyCreep.SetData(simpleCreepBehavior, enemyData.MaxHealth, enemyData);
-                        }
-                            break;
-                        case Const.Enemy.SimpleCreep:
-                        default:
-                        {
-                            if (_unitFactoryService.TrySpawnUnit(nameof(Const.Enemy.SimpleCreep), out CreepMono simpleCreep)) 
-                                simpleCreep.SetData(simpleCreepBehavior, enemyData.MaxHealth, enemyData);
-                        }
-                            break;
-                    }
-
-                    break;
+                    // for simplicity, I attach the similar behavior for all creeps
+                    if (_unitFactoryService.TrySpawnUnit(enemyType, out CreepMono creep)) 
+                        creep.SetData(simpleCreepBehavior, enemyData.MaxHealth, enemyData);
                 }
             }
+        }
+
+        private string GetEnemyType(Const.Enemy enemy)
+        {
+            return enemy switch
+            {
+                Const.Enemy.HeavyCreep => nameof(Const.Enemy.HeavyCreep),
+                _ => nameof(Const.Enemy.SimpleCreep)
+            };
         }
 
         public void Dispose()
