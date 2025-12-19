@@ -11,6 +11,7 @@ namespace Scripts._DI_Installers.Signals
 
             container.DeclareSignal<BalanceChangedSignal>();
             container.DeclareSignal<GameRestartSignal>();
+            container.DeclareSignal<EnemyWaveСompleteSignal>();
         }
     }
 }

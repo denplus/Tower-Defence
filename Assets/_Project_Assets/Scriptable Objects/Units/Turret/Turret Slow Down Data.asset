@@ -10,5 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8dc2428e657e4c0089c4774997141a71, type: 3}
-  m_Name: TurretData
+  m_Name: Turret Slow Down Data
   m_EditorClassIdentifier: 
+  <ProjectileData>k__BackingField: {fileID: 11400000, guid: 749430fdd959c604cbb2f4c5d0d58a14,
+    type: 2}
+  <Prefab>k__BackingField: {fileID: 3312728997542272041, guid: 2db840306d61e4e1d8ed7a2a17e59dc5,
+    type: 3}

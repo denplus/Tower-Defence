@@ -25,6 +25,15 @@ namespace Scripts.Utils
             return tempList;
         }
     }
+    
+    public static class MonoUtil
+    {
+        public static  bool TryGetComponentInParent<T>(GameObject go, out T comp) where T : Component
+        {
+            comp = go.GetComponentInParent<T>();
+            return comp != null;
+        }
+    }
 
     public static class InputUtil
     {

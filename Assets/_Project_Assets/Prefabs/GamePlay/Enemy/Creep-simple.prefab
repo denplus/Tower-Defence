@@ -325,6 +325,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5457504421431540620}
   - component: {fileID: 1155657751430156893}
+  - component: {fileID: 8430588814816329927}
   m_Layer: 6
   m_Name: Creep-simple
   m_TagString: Untagged
@@ -361,6 +362,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 28374a5478fd4ff19f05ed29d056b5ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &8430588814816329927
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6062474898863262898}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 52f9c80db2e641f5811bc21267e46c22, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rend: {fileID: 6984221423597883038}
 --- !u!1 &7641877310818575618
 GameObject:
   m_ObjectHideFlags: 0
@@ -485,7 +499,7 @@ PrefabInstance:
     - target: {fileID: 1828168776416677150, guid: a9a58bc081d454543abe3687007394b7,
         type: 3}
       propertyPath: m_Layer
-      value: 6
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2324235646481156720, guid: a9a58bc081d454543abe3687007394b7,
         type: 3}
@@ -550,6 +564,12 @@ PrefabInstance:
 --- !u!4 &5414501236861507445 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2324235646481156720, guid: a9a58bc081d454543abe3687007394b7,
+    type: 3}
+  m_PrefabInstance: {fileID: 7738719291088067845}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &6984221423597883038 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 831341089183880091, guid: a9a58bc081d454543abe3687007394b7,
     type: 3}
   m_PrefabInstance: {fileID: 7738719291088067845}
   m_PrefabAsset: {fileID: 0}

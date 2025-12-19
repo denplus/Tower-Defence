@@ -26,7 +26,7 @@ namespace Scripts.View.GamePlay.UnitFactory
             _unitMap.TryAdd(typeof(SimpleProjectile), AddPool(gameUnitData.ProjectilesData[Const.ProjectileTypes.Simple].Prefab, 64));
         }
         
-        public bool TryGetUnit<T>(Type type, out T comp) where T : MonoBehaviour
+        public bool TrySpawnUnit<T>(Type type, out T comp) where T : MonoBehaviour
         {
             var inst = _unitMap[type].Get();
             return inst.TryGetComponent(out comp);

@@ -1,5 +1,8 @@
+using System;
 using Scripts.Data.Units;
+using Scripts.Data.Units.Interfaces;
 using Scripts.Services.GameUnitsTypes;
+using Scripts.Utils;
 using Scripts.View.GamePlay.Creep;
 using Scripts.View.GamePlay.UnitFactory;
 using UnityEngine;
@@ -10,31 +13,42 @@ namespace Scripts.View.GamePlay.Projectiles
     {
         private Coroutine _coroutine;
         private IUnitFactoryService _unitFactoryService;
-        private ProjectileData _projectileData;
+        private IProjectileData _projectileData;
         private Transform _destination;
+        private Transform _cachedTransform;
+        private Vector3 _startPos;
 
-        public void Init(IUnitFactoryService unitFactoryService, ProjectileData projectileData, Transform destination)
+        public void Init(IUnitFactoryService unitFactoryService, IProjectileData projectileData, Vector3 startPos, Transform destination)
         {
             _unitFactoryService = unitFactoryService;
             _projectileData = projectileData;
             _destination = destination;
+            _startPos = startPos;
+
+            _cachedTransform = transform;
         }
 
-        // private void Update()
-        // {
-        //     Vector3 direction = _destination.position - transform.position;
-        //     if (Physics.Raycast(transform.position, direction, out RaycastHit hit, 3f))
-        //     {
-        //         if (hit.collider != null && hit.collider.TryGetComponent(out CreepMono creepMono))
-        //         {
-        //             Debug.Log(creepMono.gameObject.name);
-        //             _unitFactoryService.Release(typeof(SimpleProjectile), gameObject);
-        //         }
-        //     }
-        //     else
-        //     {
-        //         transform.position += direction * Time.deltaTime * _projectileData.Speed;
-        //     }
-        // }
+        private void Update()
+        {
+            if (_destination == null)
+                return;
+
+            Vector3 direction = _destination.position - _cachedTransform.position;
+            if (Physics.Raycast(_cachedTransform.position, direction, out RaycastHit hit, 0.5f))
+            {
+                if (hit.collider != null && MonoUtil.TryGetComponentInParent(hit.collider.gameObject, out CreepMono creedMono))
+                {
+                    creedMono.TryHit(1);
+                    
+                    _cachedTransform.position = _startPos;
+                    _unitFactoryService.Release(typeof(SimpleProjectile), gameObject);
+                }
+            }
+            else
+            {
+                _cachedTransform.position += direction * Time.deltaTime * _projectileData.Speed;
+                _cachedTransform.rotation = Quaternion.LookRotation(direction, _cachedTransform.up);
+            }
+        }
     }
 }

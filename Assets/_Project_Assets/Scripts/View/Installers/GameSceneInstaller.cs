@@ -18,7 +18,7 @@ namespace Scripts.View.Installers
             
             Container.BindInterfacesAndSelfTo<SpawnController>().AsSingle();
             
-            Container.Bind<GameSpawnerMono>().FromComponentInHierarchy().AsSingle();
+            Container.Bind<EnemySpawnerMono>().FromComponentInHierarchy().AsSingle();
             Container.Bind<InputProvider>().FromComponentInHierarchy().AsSingle();
         }
     }

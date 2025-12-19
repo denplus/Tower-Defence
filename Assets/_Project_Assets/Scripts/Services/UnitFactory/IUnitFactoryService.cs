@@ -5,7 +5,7 @@ namespace Scripts.View.GamePlay.UnitFactory
 {
     public interface IUnitFactoryService
     {
-        bool TryGetUnit<T>(Type type, out T comp) where T : MonoBehaviour;
+        bool TrySpawnUnit<T>(Type type, out T comp) where T : MonoBehaviour;
         void Release(Type type, GameObject obj);
     }
 }
