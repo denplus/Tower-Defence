@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using Scripts.Data.Units;
-using Scripts.Services.GameUnitsTypes;
 using Scripts.Utils;
 using UnityEngine;
 using UnityEngine.Pool;
@@ -13,26 +12,26 @@ namespace Scripts.View.GamePlay.UnitFactory
     {
         [Inject] private DiContainer _container;
 
-        private readonly IDictionary<Type, IObjectPool<GameObject>> _unitMap = new Dictionary<Type, IObjectPool<GameObject>>(32);
+        private readonly IDictionary<string, IObjectPool<GameObject>> _unitMap = new Dictionary<string, IObjectPool<GameObject>>(32);
 
         public UnitFactoryService(GameUnitData gameUnitData)
         {
-            _unitMap.TryAdd(typeof(SimpleCreep), AddPool(gameUnitData.EnemiesData[Const.EnemyTypes.SimpleCreep].Prefab, 64));
-            _unitMap.TryAdd(typeof(HeavyCreep), AddPool(gameUnitData.EnemiesData[Const.EnemyTypes.HeavyCreep].Prefab, 64));
+            _unitMap.TryAdd(nameof(Const.Enemy.SimpleCreep), AddPool(gameUnitData.EnemiesData[Const.Enemy.SimpleCreep].Prefab, 64));
+            _unitMap.TryAdd(nameof(Const.Enemy.HeavyCreep), AddPool(gameUnitData.EnemiesData[Const.Enemy.HeavyCreep].Prefab, 64));
                 
-            _unitMap.TryAdd(typeof(SimpleTurret), AddPool(gameUnitData.TurretsData[Const.TurretTypes.Simple].Prefab, 8));
-            _unitMap.TryAdd(typeof(SlowDownTurret), AddPool(gameUnitData.TurretsData[Const.TurretTypes.SlowDown].Prefab, 8));
+            _unitMap.TryAdd(nameof(Const.Turret.SimpleTurret), AddPool(gameUnitData.TurretsData[Const.Turret.SimpleTurret].Prefab, 8));
+            _unitMap.TryAdd(nameof(Const.Turret.SlowDownTurret), AddPool(gameUnitData.TurretsData[Const.Turret.SlowDownTurret].Prefab, 8));
             
-            _unitMap.TryAdd(typeof(SimpleProjectile), AddPool(gameUnitData.ProjectilesData[Const.ProjectileTypes.Simple].Prefab, 64));
+            _unitMap.TryAdd(nameof(Const.Projectile.SimpleProjectile), AddPool(gameUnitData.ProjectilesData[Const.Projectile.SimpleProjectile].Prefab, 64));
         }
         
-        public bool TrySpawnUnit<T>(Type type, out T comp) where T : MonoBehaviour
+        public bool TrySpawnUnit<T>(string type, out T comp) where T : MonoBehaviour
         {
             var inst = _unitMap[type].Get();
             return inst.TryGetComponent(out comp);
         }
 
-        public void Release(Type type, GameObject obj)
+        public void Release(string type, GameObject obj)
         {
             _unitMap[type].Release(obj);
         }

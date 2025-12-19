@@ -8,28 +8,35 @@ namespace Scripts.View.GamePlay.Health
 
         private readonly int _fillID = Shader.PropertyToID("_Fill");
 
-        private MaterialPropertyBlock mpb;
+        private MaterialPropertyBlock _mpb;
         private int _currentHealth;
         private int _maxHealth;
+
+        private void Awake() => 
+            _mpb = new MaterialPropertyBlock();
 
         public void Init(int maxHealth)
         {
             _maxHealth = maxHealth;
             _currentHealth = maxHealth;
-            mpb = new MaterialPropertyBlock();
+            FillBar();
         }
 
         public bool TryReduceHealth(int amount)
         {
             _currentHealth -= amount;
             if (_currentHealth < 0)
-                return false;
+                return true;
 
-            _rend.GetPropertyBlock(mpb);
-            mpb.SetFloat(_fillID, _currentHealth / (float)_maxHealth);
-            _rend.SetPropertyBlock(mpb);
+            FillBar();
+            return false;
+        }
 
-            return true;
+        private void FillBar()
+        {
+            _rend.GetPropertyBlock(_mpb);
+            _mpb.SetFloat(_fillID, _currentHealth / (float)_maxHealth);
+            _rend.SetPropertyBlock(_mpb);
         }
     }
 }

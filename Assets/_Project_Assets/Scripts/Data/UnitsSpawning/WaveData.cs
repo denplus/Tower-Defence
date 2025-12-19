@@ -16,7 +16,7 @@ namespace Scripts.Data.UnitsSpawning
         [Serializable]
         public class WaveUnitData
         {
-            public Const.EnemyTypes EnemyType;
+            public Const.Enemy Enemy;
             [Range(0, 1)] public float AppearanceChance;
         }
     }

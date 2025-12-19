@@ -1,6 +1,5 @@
 using System.Collections;
 using Scripts.Data.Units;
-using Scripts.Services.GameUnitsTypes;
 using Scripts.Utils;
 using Scripts.View.GamePlay.Creep;
 using Scripts.View.GamePlay.Health;
@@ -14,20 +13,20 @@ namespace Scripts.View.GamePlay
     [RequireComponent(typeof(HealthUnitMono))]
     public class PlayerCampMono : MonoBehaviour
     {
+        [SerializeField] private HealthUnitMono _healthUnit;
+
         [Inject] private GameUnitData _gameUnitData;
         [Inject] private IUnitFactoryService _unitFactoryService;
 
         private const int AttackRadius = 15; // TODO: Move "magic number" to configs
         private readonly Collider[] _colliders = new Collider[64];
 
-        private HealthUnitMono _healthUnit;
         private WaitForSeconds _wait;
         private int _enemyMask;
         private Coroutine _checkEnemiesAround;
 
         private void Start()
         {
-            _healthUnit = GetComponent<HealthUnitMono>();
             _enemyMask = LayerMask.GetMask("Enemy");
             _wait = new WaitForSeconds(0.5f); // TODO: Move "magic number" to configs
 
@@ -48,14 +47,18 @@ namespace Scripts.View.GamePlay
                     {
                         if (enemyCollider != null && MonoUtil.TryGetComponentInParent(enemyCollider.gameObject, out CreepMono creepMono))
                         {
-                            if (_unitFactoryService.TrySpawnUnit(typeof(SimpleProjectile), out ProjectileMono projectile))
-                                projectile.Init(_unitFactoryService, _gameUnitData.ProjectilesData[Const.ProjectileTypes.Simple], transform.position, creepMono.transform);
-
+                            FireProjectile(creepMono);
                             break;
                         }
                     }
                 }
             }
+        }
+
+        private void FireProjectile(CreepMono creepMono)
+        {
+            if (_unitFactoryService.TrySpawnUnit(nameof(Const.Projectile.SimpleProjectile), out ProjectileMono projectile))
+                projectile.Init(_unitFactoryService, _gameUnitData.ProjectilesData[Const.Projectile.SimpleProjectile], transform.position, creepMono.transform);
         }
 
         void OnDrawGizmosSelected() =>

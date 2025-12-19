@@ -1,20 +1,28 @@
 using Scripts.View.GamePlay.Health;
 using Scripts.View.GamePlay.UnitBehaviour;
+using Scripts.View.GamePlay.UnitFactory;
 using UnityEngine;
+using Zenject;
 
 namespace Scripts.View.GamePlay.Creep
 {
     [RequireComponent(typeof(HealthUnitMono))]
     public class CreepMono : MonoBehaviour
     {
-        private HealthUnitMono _healthUnit;
+        [SerializeField] private HealthUnitMono _healthUnit;
+        
+        [Inject] private IUnitFactoryService _unitFactoryService;
+       
         private IBehavior<CreepMono> _behavior;
 
-        private void Start() =>
-            _healthUnit = GetComponent<HealthUnitMono>();
+        public void HitAttack(int damage)
+        {
+            if (_healthUnit.TryReduceHealth(damage)) 
+                _unitFactoryService.Release(_behavior.Enemy.ToString(), gameObject);
+        }
 
-        public bool TryHit(int damage) =>
-            _healthUnit.TryReduceHealth(damage);
+        public void SetHealth(int maxHealth) =>
+            _healthUnit.Init(maxHealth);
 
         public void SetBehavior(IBehavior<CreepMono> behavior)
         {
@@ -27,5 +35,7 @@ namespace Scripts.View.GamePlay.Creep
 
         private void OnDisable() =>
             _behavior?.OnDespawn(this);
+
+      
     }
 }

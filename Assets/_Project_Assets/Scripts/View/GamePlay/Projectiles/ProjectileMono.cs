@@ -1,7 +1,4 @@
-using System;
-using Scripts.Data.Units;
 using Scripts.Data.Units.Interfaces;
-using Scripts.Services.GameUnitsTypes;
 using Scripts.Utils;
 using Scripts.View.GamePlay.Creep;
 using Scripts.View.GamePlay.UnitFactory;
@@ -16,16 +13,15 @@ namespace Scripts.View.GamePlay.Projectiles
         private IProjectileData _projectileData;
         private Transform _destination;
         private Transform _cachedTransform;
-        private Vector3 _startPos;
 
         public void Init(IUnitFactoryService unitFactoryService, IProjectileData projectileData, Vector3 startPos, Transform destination)
         {
+            _cachedTransform = transform;
+
             _unitFactoryService = unitFactoryService;
             _projectileData = projectileData;
             _destination = destination;
-            _startPos = startPos;
-
-            _cachedTransform = transform;
+            _cachedTransform.position = startPos;
         }
 
         private void Update()
@@ -38,10 +34,8 @@ namespace Scripts.View.GamePlay.Projectiles
             {
                 if (hit.collider != null && MonoUtil.TryGetComponentInParent(hit.collider.gameObject, out CreepMono creedMono))
                 {
-                    creedMono.TryHit(1);
-                    
-                    _cachedTransform.position = _startPos;
-                    _unitFactoryService.Release(typeof(SimpleProjectile), gameObject);
+                    creedMono.HitAttack(_projectileData.DamagePower);
+                    _unitFactoryService.Release(nameof(Const.Projectile.SimpleProjectile), gameObject);
                 }
             }
             else

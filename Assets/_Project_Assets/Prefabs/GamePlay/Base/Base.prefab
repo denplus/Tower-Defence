@@ -97,6 +97,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 653d70d354fe420f8af1d2a4b1f70064, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _healthUnit: {fileID: 0}
 --- !u!114 &4696486781035565581
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -157,6 +158,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 653d70d354fe420f8af1d2a4b1f70064, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _healthUnit: {fileID: 2437268022271503799}
 --- !u!114 &2437268022271503799
 MonoBehaviour:
   m_ObjectHideFlags: 0

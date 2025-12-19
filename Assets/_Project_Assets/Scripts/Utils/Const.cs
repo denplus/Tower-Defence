@@ -8,21 +8,22 @@ namespace Scripts.Utils
             MainScene,
         }
 
-        public enum EnemyTypes
+        public enum Enemy
         {
             SimpleCreep = 0,
             HeavyCreep
         }
 
-        public enum TurretTypes
+        public enum Turret
         {
-            Simple = 0,
-            SlowDown
+            SimpleTurret = 0,
+            SlowDownTurret
         }
 
-        public enum ProjectileTypes
+        public enum Projectile
         {
-            Simple = 0
+            SimpleProjectile = 0,
+            SlowDownProjectile,
         }
     }
 }

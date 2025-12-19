@@ -5,7 +5,6 @@ using Scripts._DI_Installers.Signals.Signals;
 using Scripts.Data.Units;
 using Scripts.Data.UnitsSpawning;
 using Scripts.Data.UnitsSpawning.Interfaces;
-using Scripts.Services.GameUnitsTypes;
 using Scripts.Utils;
 using Scripts.View.GamePlay.Creep;
 using Scripts.View.GamePlay.UnitBehaviour;
@@ -66,21 +65,28 @@ namespace Scripts.View.GamePlay.Controllers
                 acc += unitData.AppearanceChance;
                 if (chance < acc)
                 {
-                    SimpleCreepBehavior simpleCreepBehavior = new SimpleCreepBehavior(_playerCamp, _spawnPoints, _gameUnitData.EnemiesData[unitData.EnemyType]);
-                    switch (unitData.EnemyType)
+                    EnemyData enemyData = _gameUnitData.EnemiesData[unitData.Enemy];
+                    SimpleCreepBehavior simpleCreepBehavior = new SimpleCreepBehavior(_playerCamp, _spawnPoints, enemyData);
+                    switch (unitData.Enemy)
                     {
-                        case Const.EnemyTypes.HeavyCreep:
+                        case Const.Enemy.HeavyCreep:
                         {
-                            // for simplicity, I attach the similar behavior for all creeps, but you can set HeavyCreepBehavior 
-                            if (_unitFactoryService.TrySpawnUnit(typeof(HeavyCreep), out CreepMono heavyCreep))
+                            if (_unitFactoryService.TrySpawnUnit(nameof(Const.Enemy.HeavyCreep), out CreepMono heavyCreep))
+                            {
+                                heavyCreep.SetHealth(enemyData.Health);
+                                // for simplicity, I attach the similar behavior for all creeps
                                 heavyCreep.SetBehavior(simpleCreepBehavior);
+                            }
                         }
                             break;
-                        case Const.EnemyTypes.SimpleCreep:
+                        case Const.Enemy.SimpleCreep:
                         default:
                         {
-                            if (_unitFactoryService.TrySpawnUnit(typeof(SimpleCreep), out CreepMono simpleCreep))
+                            if (_unitFactoryService.TrySpawnUnit(nameof(Const.Enemy.SimpleCreep), out CreepMono simpleCreep))
+                            {
+                                simpleCreep.SetHealth(enemyData.Health);
                                 simpleCreep.SetBehavior(simpleCreepBehavior);
+                            }
                         }
                             break;
                     }
