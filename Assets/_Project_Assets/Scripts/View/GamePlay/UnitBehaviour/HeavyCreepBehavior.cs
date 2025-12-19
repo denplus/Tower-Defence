@@ -6,7 +6,7 @@ namespace Scripts.View.GamePlay.UnitBehaviour
     // Here we can change behavior for heavy creep 
     public class HeavyCreepBehavior : IBehavior<CreepMono>
     {
-        public Const.Enemy Enemy { get; } = Const.Enemy.HeavyCreep;
+        public Const.Enemy EnemyType => Const.Enemy.HeavyCreep;
 
         public void OnSpawn(CreepMono view)
         {

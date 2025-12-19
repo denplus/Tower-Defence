@@ -6,5 +6,6 @@ namespace Scripts.Data.Units.Interfaces
     {
         ProjectileData ProjectileData { get; }
         GameObject Prefab { get; }
+        int BuildCost { get; }
     }
 }

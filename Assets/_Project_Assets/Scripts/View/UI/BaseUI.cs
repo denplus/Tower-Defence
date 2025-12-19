@@ -1,4 +1,5 @@
-﻿using Cysharp.Threading.Tasks;
+﻿using System;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -11,7 +12,7 @@ namespace Scripts.View.UI
         [SerializeField] protected Button _closeBtn;
 
         protected virtual void Start() =>
-            _closeBtn?.onClick.AddListener(ClosePopup);
+            _closeBtn?.onClick.AddListener(ButtonPress);
 
         public virtual UniTask ShowPopup() // override to add animations
         {
@@ -28,10 +29,19 @@ namespace Scripts.View.UI
         public virtual UniTask ResetView() =>
             UniTask.CompletedTask;
 
-        private async void ClosePopup() =>
-            await HidePopup();
+        protected virtual async void ButtonPress()
+        {
+            try
+            {
+                await HidePopup();
+            }
+            catch (Exception ex)
+            {
+                // TODO handle exception
+            }
+        }
 
         protected virtual void OnDestroy() =>
-            _closeBtn?.onClick.RemoveListener(ClosePopup);
+            _closeBtn?.onClick.RemoveListener(ButtonPress);
     }
 }

@@ -34,13 +34,13 @@ namespace Scripts.View.GamePlay.Projectiles
             {
                 if (hit.collider != null && MonoUtil.TryGetComponentInParent(hit.collider.gameObject, out CreepMono creedMono))
                 {
-                    creedMono.HitAttack(_projectileData.DamagePower);
-                    _unitFactoryService.Release(nameof(Const.Projectile.SimpleProjectile), gameObject);
+                    creedMono.TakeDamage(_projectileData.DamagePower);
+                    _unitFactoryService.TryRelease(nameof(Const.Projectile.SimpleProjectile), gameObject);
                 }
             }
             else
             {
-                _cachedTransform.position += direction * Time.deltaTime * _projectileData.Speed;
+                _cachedTransform.position += direction * (Time.deltaTime * _projectileData.Speed);
                 _cachedTransform.rotation = Quaternion.LookRotation(direction, _cachedTransform.up);
             }
         }

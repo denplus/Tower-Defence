@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: ViewsPrefabsMap
   m_EditorClassIdentifier: 
   _viewUiPrefabs:
-  - {fileID: 336097650761659084, guid: 00e34a4cbdf924c0d8fee7214288eaf7, type: 3}
-  - {fileID: 6733459827914734237, guid: fdaa60ba925ea4ad78e77997673c4c0f, type: 3}
+  - {fileID: 7268547178314317325, guid: 00e34a4cbdf924c0d8fee7214288eaf7, type: 3}
+  - {fileID: 5494201857461909566, guid: fdaa60ba925ea4ad78e77997673c4c0f, type: 3}

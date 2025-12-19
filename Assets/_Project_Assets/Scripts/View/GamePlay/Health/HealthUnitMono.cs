@@ -25,7 +25,7 @@ namespace Scripts.View.GamePlay.Health
         public bool TryReduceHealth(int amount)
         {
             _currentHealth -= amount;
-            if (_currentHealth < 0)
+            if (_currentHealth <= 0)
                 return true;
 
             FillBar();

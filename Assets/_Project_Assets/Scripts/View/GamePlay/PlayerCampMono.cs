@@ -1,4 +1,5 @@
 using System.Collections;
+using Scripts._DI_Installers.Signals.Signals;
 using Scripts.Data.Units;
 using Scripts.Utils;
 using Scripts.View.GamePlay.Creep;
@@ -11,14 +12,16 @@ using Zenject;
 namespace Scripts.View.GamePlay
 {
     [RequireComponent(typeof(HealthUnitMono))]
-    public class PlayerCampMono : MonoBehaviour
+    public class PlayerCampMono : MonoBehaviour, IDamageable
     {
         [SerializeField] private HealthUnitMono _healthUnit;
 
         [Inject] private GameUnitData _gameUnitData;
         [Inject] private IUnitFactoryService _unitFactoryService;
+        [Inject] private SignalBus _signalBus;
 
         private const int AttackRadius = 15; // TODO: Move "magic number" to configs
+        private const int MaxHealth = 15; // TODO: Move "magic number" to configs
         private readonly Collider[] _colliders = new Collider[64];
 
         private WaitForSeconds _wait;
@@ -29,6 +32,8 @@ namespace Scripts.View.GamePlay
         {
             _enemyMask = LayerMask.GetMask("Enemy");
             _wait = new WaitForSeconds(0.5f); // TODO: Move "magic number" to configs
+
+            _healthUnit.Init(MaxHealth);
 
             if (_checkEnemiesAround != null)
                 StopCoroutine(_checkEnemiesAround);
@@ -61,7 +66,13 @@ namespace Scripts.View.GamePlay
                 projectile.Init(_unitFactoryService, _gameUnitData.ProjectilesData[Const.Projectile.SimpleProjectile], transform.position, creepMono.transform);
         }
 
-        void OnDrawGizmosSelected() =>
+        public void TakeDamage(int damage)
+        {
+            if (_healthUnit.TryReduceHealth(damage))
+                _signalBus.TryFire<GameLoseSignal>();
+        }
+
+        private void OnDrawGizmosSelected() =>
             Gizmos.DrawWireSphere(transform.position, AttackRadius);
     }
 }

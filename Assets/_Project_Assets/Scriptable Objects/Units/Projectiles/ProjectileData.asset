@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4571dce097f84e5480fd2ee189900a0a, type: 3}
   m_Name: ProjectileData
   m_EditorClassIdentifier: 
-  <DamagePower>k__BackingField: 1
+  <DamagePower>k__BackingField: 5
   <Speed>k__BackingField: 10
   <Prefab>k__BackingField: {fileID: 2178039272519777185, guid: 92c263be05b362c44871724e5b0fa008,
     type: 3}

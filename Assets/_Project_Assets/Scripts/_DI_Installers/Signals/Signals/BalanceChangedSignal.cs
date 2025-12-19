@@ -1,14 +1,12 @@
-using Scripts.Data;
-
 namespace Scripts._DI_Installers.Signals.Signals
 {
     public class BalanceChangedSignal
     {
-        public BalanceData BalanceData { get; private set; }
+        public int Coins { get; private set; }
 
-        public BalanceChangedSignal(BalanceData balanceData)
+        public BalanceChangedSignal(int coins)
         {
-            BalanceData = balanceData;
+            Coins = coins;
         }
     }
 }

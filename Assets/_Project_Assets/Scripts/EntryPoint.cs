@@ -2,6 +2,7 @@ using System;
 using Cysharp.Threading.Tasks;
 using Scripts._DI_Installers.Signals;
 using Scripts.Services.Analytics;
+using Scripts.Services.Bank;
 using Scripts.Services.Persistence;
 using Scripts.Services.SceneManagement;
 using Scripts.Utils;
@@ -39,6 +40,7 @@ namespace Scripts
 
             projContainer.Bind<IPersistentService>().To<PersistentService>().AsSingle();
             projContainer.Bind<IUnitFactoryService>().To<UnitFactoryService>().AsSingle();
+            projContainer.Bind<IBankService>().To<BankService>().AsSingle();
 
             SetupAnalyticsProvider(projContainer);
 

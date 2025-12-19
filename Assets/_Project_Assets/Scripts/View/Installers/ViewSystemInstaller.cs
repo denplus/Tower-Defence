@@ -10,7 +10,7 @@ namespace Scripts.View.Installers
 
         public override void InstallBindings()
         {
-            Container.Bind<View.Installers.ViewSystem>().ToSelf().AsSingle().WithArguments(_viewsPrefabMap);
+            Container.Bind<ViewSystem>().ToSelf().AsSingle().WithArguments(_viewsPrefabMap);
         }
     }
 }

@@ -1,4 +1,4 @@
-using Scripts.Data;
+using Scripts._DI_Installers.Signals.Signals;
 using Scripts.Services.Persistence;
 using Zenject;
 
@@ -11,13 +11,10 @@ namespace Scripts.Services.Bank
         private readonly IPersistentService _persistentService;
         private readonly SignalBus _signalBus;
 
-        public BankService(IPersistentService persistentService, SignalBus signalBus)
+        public BankService(SignalBus signalBus)
         {
-            _persistentService = persistentService;
             _signalBus = signalBus;
-
-            BalanceData data = persistentService.Load<BalanceData>();
-            CoinsBalance = data.Coins;
+            CoinsBalance = 0;
         }
 
         public void AddBalance(int amount) =>
@@ -26,7 +23,7 @@ namespace Scripts.Services.Bank
         public bool TryBuy(int amount) =>
             CheckEnoughCurrency(amount, -1);
 
-        public bool CheckBalance(int amount) => 
+        public bool CheckBalance(int amount) =>
             CoinsBalance - amount >= 0;
 
         private bool CheckEnoughCurrency(int amount, int sign)
@@ -38,15 +35,7 @@ namespace Scripts.Services.Bank
                 canBuy = false;
 
             if (canBuy)
-            {
-                BalanceData balanceData = new BalanceData
-                {
-                    Coins = CoinsBalance,
-                };
-
-                _persistentService.Save(balanceData);
-                // _signalBus.TryFire(new BalanceChangedSignal(balanceData));
-            }
+                _signalBus.TryFire(new BalanceChangedSignal(CoinsBalance));
 
             return canBuy;
         }

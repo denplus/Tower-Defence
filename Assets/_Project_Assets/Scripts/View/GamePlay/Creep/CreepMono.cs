@@ -1,3 +1,6 @@
+using Scripts.Data.Units;
+using Scripts.Data.Units.Interfaces;
+using Scripts.Services.Bank;
 using Scripts.View.GamePlay.Health;
 using Scripts.View.GamePlay.UnitBehaviour;
 using Scripts.View.GamePlay.UnitFactory;
@@ -7,27 +10,33 @@ using Zenject;
 namespace Scripts.View.GamePlay.Creep
 {
     [RequireComponent(typeof(HealthUnitMono))]
-    public class CreepMono : MonoBehaviour
+    public class CreepMono : MonoBehaviour, IDamageable
     {
         [SerializeField] private HealthUnitMono _healthUnit;
         
         [Inject] private IUnitFactoryService _unitFactoryService;
+        [Inject] private IBankService _bankService;
        
         private IBehavior<CreepMono> _behavior;
+        private IEnemyData _enemyData;
 
-        public void HitAttack(int damage)
+        public void TakeDamage(int damage)
         {
-            if (_healthUnit.TryReduceHealth(damage)) 
-                _unitFactoryService.Release(_behavior.Enemy.ToString(), gameObject);
+            if (_healthUnit.TryReduceHealth(damage))
+            {
+                _bankService.AddBalance(_enemyData.RewardForKill);
+                _unitFactoryService.TryRelease(_behavior.EnemyType.ToString(), gameObject);
+            }
         }
 
-        public void SetHealth(int maxHealth) =>
-            _healthUnit.Init(maxHealth);
-
-        public void SetBehavior(IBehavior<CreepMono> behavior)
+        public void SetData(IBehavior<CreepMono> behavior, int maxHealth, IEnemyData enemyData)
         {
+            _enemyData = enemyData;
+
             _behavior = behavior;
             _behavior.OnSpawn(this);
+            
+            _healthUnit.Init(maxHealth);
         }
 
         private void Update() =>
@@ -35,7 +44,5 @@ namespace Scripts.View.GamePlay.Creep
 
         private void OnDisable() =>
             _behavior?.OnDespawn(this);
-
-      
     }
 }

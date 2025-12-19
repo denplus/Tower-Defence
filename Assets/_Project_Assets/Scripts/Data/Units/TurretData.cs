@@ -8,5 +8,6 @@ namespace Scripts.Data.Units
     {
         [field: SerializeField] public ProjectileData ProjectileData { get; private set; }
         [field: SerializeField] public GameObject Prefab { get; private set; }
+        [field: SerializeField] public int BuildCost { get; private set; }
     }
 }

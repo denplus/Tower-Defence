@@ -15,7 +15,7 @@ MonoBehaviour:
   <CreepsMaxAmountPerWave>k__BackingField: 45
   <CreepSpawnDelay>k__BackingField: 1
   <WaveUnits>k__BackingField:
-  - EnemyType: 0
+  - Enemy: 0
     AppearanceChance: 0.5
-  - EnemyType: 1
+  - Enemy: 1
     AppearanceChance: 0.5

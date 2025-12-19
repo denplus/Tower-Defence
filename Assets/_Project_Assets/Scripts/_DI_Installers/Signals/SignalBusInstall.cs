@@ -10,8 +10,10 @@ namespace Scripts._DI_Installers.Signals
             SignalBusInstaller.Install(container);
 
             container.DeclareSignal<BalanceChangedSignal>();
-            container.DeclareSignal<GameRestartSignal>();
             container.DeclareSignal<EnemyWaveСompleteSignal>();
+            container.DeclareSignal<GameLoseSignal>();
+            container.DeclareSignal<GameRestartSignal>();
+            container.DeclareSignal<GameWinSignal>();
         }
     }
 }
