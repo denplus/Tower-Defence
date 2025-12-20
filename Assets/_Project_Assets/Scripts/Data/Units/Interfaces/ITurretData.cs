@@ -7,5 +7,7 @@ namespace Scripts.Data.Units.Interfaces
         ProjectileData ProjectileData { get; }
         GameObject Prefab { get; }
         int BuildCost { get; }
+        float AttackDelay { get; }
+        int AttackRadius { get; }
     }
 }

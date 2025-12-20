@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Scripts.View.GamePlay.Health
 {
-    public class HealthUnitMono : MonoBehaviour
+    public class HealthUnitComponent : MonoBehaviour
     {
         [SerializeField] private Renderer _rend;
 

@@ -1,4 +1,5 @@
 using Scripts.Utils;
+using Scripts.View.Ability;
 using Scripts.View.GamePlay.Creep;
 
 namespace Scripts.View.GamePlay.UnitBehaviour
@@ -17,6 +18,10 @@ namespace Scripts.View.GamePlay.UnitBehaviour
         }
 
         public void OnDespawn(CreepMono view)
+        {
+        }
+
+        public void CastEffect(SlowDownAbility slowDownAbility)
         {
         }
     }

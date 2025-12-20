@@ -14,6 +14,7 @@ namespace Scripts._DI_Installers.Signals
             container.DeclareSignal<GameLoseSignal>();
             container.DeclareSignal<GameRestartSignal>();
             container.DeclareSignal<GameWinSignal>();
+            container.DeclareSignal<BuildTurretSignal>();
         }
     }
 }

@@ -13,7 +13,6 @@ namespace Scripts.View.Installers
             Container.Bind<PlayerCampMono>().FromComponentInHierarchy().AsSingle();
             
             Container.BindInterfacesAndSelfTo<SpawnController>().AsSingle();
-            Container.BindInterfacesAndSelfTo<TurretBuildController>().AsSingle();
             
             Container.Bind<TurretBuilderMono>().FromComponentInHierarchy().AsSingle();
             Container.Bind<EnemySpawnerMono>().FromComponentInHierarchy().AsSingle();

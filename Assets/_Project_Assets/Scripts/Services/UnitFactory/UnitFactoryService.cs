@@ -23,6 +23,7 @@ namespace Scripts.View.GamePlay.UnitFactory
             _unitMap.TryAdd(nameof(Const.Turret.SlowDownTurret), AddPool(gameUnitData.TurretsData[Const.Turret.SlowDownTurret].Prefab, 8));
 
             _unitMap.TryAdd(nameof(Const.Projectile.SimpleProjectile), AddPool(gameUnitData.ProjectilesData[Const.Projectile.SimpleProjectile].Prefab, 64));
+            _unitMap.TryAdd(nameof(Const.Projectile.SlowDownProjectile), AddPool(gameUnitData.ProjectilesData[Const.Projectile.SlowDownProjectile].Prefab, 64));
         }
 
         public bool TrySpawnUnit<T>(string type, out T comp) where T : MonoBehaviour

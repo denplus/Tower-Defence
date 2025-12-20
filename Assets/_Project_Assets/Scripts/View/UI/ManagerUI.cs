@@ -36,7 +36,7 @@ namespace Scripts.View.UI
 
         private void Start()
         {
-            _turretWidgetUI = new TurretWidgetUI(_buildTurretSimple, _buildTurretSlowDown, _signalBus, _bankService);
+            _turretWidgetUI = new TurretWidgetUI(_buildTurretSimple, _buildTurretSlowDown, _signalBus);
             _turretWidgetUI.Start();
 
             _textInfoWidgetUI = new TextInfoWidgetUI(_balanceText, _waveText, _signalBus, _bankService);

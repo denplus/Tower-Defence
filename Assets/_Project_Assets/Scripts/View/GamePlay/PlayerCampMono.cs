@@ -1,72 +1,34 @@
-using System.Collections;
 using Scripts._DI_Installers.Signals.Signals;
 using Scripts.Data.Units;
 using Scripts.Utils;
-using Scripts.View.GamePlay.Creep;
+using Scripts.View.GamePlay.Attack;
 using Scripts.View.GamePlay.Health;
-using Scripts.View.GamePlay.Projectiles;
 using Scripts.View.GamePlay.UnitFactory;
 using UnityEngine;
 using Zenject;
 
 namespace Scripts.View.GamePlay
 {
-    [RequireComponent(typeof(HealthUnitMono))]
+    [RequireComponent(typeof(HealthUnitComponent), typeof(AttackUnitComponent))]
     public class PlayerCampMono : MonoBehaviour, IDamageable
     {
-        [SerializeField] private HealthUnitMono _healthUnit;
+        [SerializeField] private HealthUnitComponent _healthUnit;
+        [SerializeField] private AttackUnitComponent _attackUnit;
 
         [Inject] private GameUnitData _gameUnitData;
         [Inject] private IUnitFactoryService _unitFactoryService;
         [Inject] private SignalBus _signalBus;
 
-        private const int AttackRadius = 15; // TODO: Move "magic number" to configs
+        private const int AttackRadius = 12; // TODO: Move "magic number" to configs
         private const int MaxHealth = 15; // TODO: Move "magic number" to configs
-        private const float AttackDelay = 0.5f; // TODO: Move "magic number" to configs
-        private readonly Collider[] _colliders = new Collider[64];
-
-        private WaitForSeconds _wait;
-        private int _enemyMask;
-        private Coroutine _checkEnemiesAround;
+        private const float AttackDelay = 0.75f; // TODO: Move "magic number" to configs
 
         private void Start()
         {
-            _enemyMask = LayerMask.GetMask("Enemy");
-            _wait = new WaitForSeconds(AttackDelay); 
+            _attackUnit.Init(_unitFactoryService, _gameUnitData.ProjectilesData[Const.Projectile.SimpleProjectile]);
+            _attackUnit.StartEnemyCheck(AttackRadius, AttackDelay);
 
             _healthUnit.Init(MaxHealth);
-
-            if (_checkEnemiesAround != null)
-                StopCoroutine(_checkEnemiesAround);
-            _checkEnemiesAround = StartCoroutine(CheckEnemiesAround());
-        }
-
-        private IEnumerator CheckEnemiesAround()
-        {
-            while (gameObject.activeInHierarchy)
-            {
-                yield return _wait;
-
-                if (Physics.OverlapSphereNonAlloc(transform.position, AttackRadius, _colliders, _enemyMask, QueryTriggerInteraction.Ignore) > 0)
-                {
-                    // TODO: implement sort by distance
-                    
-                    foreach (var enemyCollider in _colliders)
-                    {
-                        if (enemyCollider != null && MonoUtil.TryGetComponentInParent(enemyCollider.gameObject, out CreepMono creepMono))
-                        {
-                            FireProjectile(creepMono);
-                            break;
-                        }
-                    }
-                }
-            }
-        }
-
-        private void FireProjectile(CreepMono creepMono)
-        {
-            if (_unitFactoryService.TrySpawnUnit(nameof(Const.Projectile.SimpleProjectile), out ProjectileMono projectile))
-                projectile.Init(_unitFactoryService, _gameUnitData.ProjectilesData[Const.Projectile.SimpleProjectile], transform.position, creepMono.transform);
         }
 
         public void TakeDamage(int damage)

@@ -1,4 +1,6 @@
+using Scripts._DI_Installers.Signals.Signals;
 using Scripts.Services.Bank;
+using Scripts.Utils;
 using UnityEngine.UI;
 using Zenject;
 
@@ -9,14 +11,12 @@ namespace Scripts.View.UI.Widgets
         private readonly Button _buildTurretSimple;
         private readonly Button _buildTurretSlowDown;
         private readonly SignalBus _signalBus;
-        private readonly IBankService _bankService;
 
-        public TurretWidgetUI(Button buildTurretSimple, Button buildTurretSlowDown, SignalBus signalBus, IBankService bankService)
+        public TurretWidgetUI(Button buildTurretSimple, Button buildTurretSlowDown, SignalBus signalBus)
         {
             _buildTurretSimple = buildTurretSimple;
             _buildTurretSlowDown = buildTurretSlowDown;
             _signalBus = signalBus;
-            _bankService = bankService;
         }
 
         public void Start()
@@ -25,15 +25,11 @@ namespace Scripts.View.UI.Widgets
             _buildTurretSlowDown.onClick.AddListener(BuildSlowDownTurret);
         }
 
-        private void BuildSlowDownTurret()
-        {
-            
-        }
-
-        private void BuildSimpleTurret()
-        {
-            
-        }
+        private void BuildSimpleTurret() => 
+            _signalBus.TryFire(new BuildTurretSignal(Const.Turret.SimpleTurret));
+        
+        private void BuildSlowDownTurret() => 
+            _signalBus.TryFire(new BuildTurretSignal(Const.Turret.SlowDownTurret));
 
         public void OnDestroy()
         {

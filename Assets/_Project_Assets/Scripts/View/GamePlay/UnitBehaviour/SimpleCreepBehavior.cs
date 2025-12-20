@@ -3,6 +3,7 @@ using System.Threading;
 using Cysharp.Threading.Tasks;
 using Scripts.Data.Units.Interfaces;
 using Scripts.Utils;
+using Scripts.View.Ability;
 using Scripts.View.GamePlay.Creep;
 using UnityEngine;
 
@@ -19,12 +20,15 @@ namespace Scripts.View.GamePlay.UnitBehaviour
 
         private Transform _cachedTransform;
         private bool _isHitting;
+        private bool _hasEffect;
+        private float _moveSpeed;
 
         public SimpleCreepBehavior(PlayerCampMono playerCamp, SpawnPointsMono spawnPoints, IEnemyData unitData)
         {
             _playerCamp = playerCamp;
             _spawnPoints = spawnPoints;
             _unitData = unitData;
+            _moveSpeed = unitData.MoveSpeed;
         }
 
         public void OnSpawn(CreepMono view)
@@ -43,7 +47,7 @@ namespace Scripts.View.GamePlay.UnitBehaviour
 
             // Move
             if (distanceToPlayer > interactionDistance)
-                view.transform.position = Vector3.MoveTowards(view.transform.position, _playerCamp.transform.position, dt * _unitData.MoveSpeed);
+                view.transform.position = Vector3.MoveTowards(view.transform.position, _playerCamp.transform.position, dt * _moveSpeed);
 
             // Attack
             if (_isHitting == false && distanceToPlayer < interactionDistance + 0.25f)
@@ -63,6 +67,18 @@ namespace Scripts.View.GamePlay.UnitBehaviour
         {
             _ct.Cancel();
             _ct.Dispose();
+
+            _hasEffect = false;
+            _isHitting = false;
+        }
+
+        public void CastEffect(SlowDownAbility slowDownAbility)
+        {
+            if (_hasEffect == false)
+            {
+                _hasEffect = true;
+                _moveSpeed *= slowDownAbility.SlowDownFactor;
+            }
         }
     }
 }

@@ -1,4 +1,5 @@
 using Scripts.Utils;
+using Scripts.View.Ability;
 
 namespace Scripts.View.GamePlay.UnitBehaviour
 {
@@ -8,5 +9,6 @@ namespace Scripts.View.GamePlay.UnitBehaviour
         void OnSpawn(TView view);
         void Tick(TView view, float dt);
         void OnDespawn(TView view);
+        void CastEffect(SlowDownAbility slowDownAbility);
     }
 }

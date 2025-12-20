@@ -18,4 +18,4 @@ MonoBehaviour:
   <AttackSpeed>k__BackingField: 1
   <Prefab>k__BackingField: {fileID: 6062474898863262898, guid: 03dfb865ef6474e68a8586ba6eb0492d,
     type: 3}
-  <RewardForKill>k__BackingField: 10
+  <RewardForKill>k__BackingField: 2

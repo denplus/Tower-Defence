@@ -5,6 +5,7 @@ using Scripts._DI_Installers.Signals.Signals;
 using Scripts.Data.Units;
 using Scripts.Data.Units.Interfaces;
 using Scripts.Data.UnitsSpawning.Interfaces;
+using Scripts.Services.SceneManagement;
 using Scripts.Utils;
 using Scripts.View.GamePlay.Creep;
 using Scripts.View.GamePlay.UnitBehaviour;
@@ -20,13 +21,14 @@ namespace Scripts.View.GamePlay.Controllers
         private readonly SpawnPointsMono _spawnPoints;
         private readonly GameUnitData _gameUnitData;
         private readonly SignalBus _signalBus;
+        private readonly ISceneService _sceneService;
         private readonly IUnitFactoryService _unitFactoryService;
 
         private CancellationToken _cancellationToken;
 
         [Inject]
         public SpawnController(IUnitFactoryService unitFactoryService, IEnemyWavesData waveData, PlayerCampMono playerCamp,
-            SpawnPointsMono spawnPoints, GameUnitData gameUnitData, SignalBus signalBus)
+            SpawnPointsMono spawnPoints, GameUnitData gameUnitData, SignalBus signalBus, ISceneService sceneService)
         {
             _unitFactoryService = unitFactoryService;
             _waveData = waveData;
@@ -34,8 +36,10 @@ namespace Scripts.View.GamePlay.Controllers
             _spawnPoints = spawnPoints;
             _gameUnitData = gameUnitData;
             _signalBus = signalBus;
+            _sceneService = sceneService;
 
             _signalBus.Subscribe<EnemyWaveСompleteSignal>(StartSpawn);
+            _signalBus.Subscribe<GameRestartSignal>(OnGameRestartSignal);
         }
 
         public void StartSpawn(EnemyWaveСompleteSignal signal) => 
@@ -93,9 +97,16 @@ namespace Scripts.View.GamePlay.Controllers
             };
         }
 
+        private void OnGameRestartSignal(GameRestartSignal _)
+        {
+            
+        }
+
+
         public void Dispose()
         {
             _signalBus.TryUnsubscribe<EnemyWaveСompleteSignal>(StartSpawn);
+            _signalBus.TryUnsubscribe<GameRestartSignal>(OnGameRestartSignal);
         }
     }
 }

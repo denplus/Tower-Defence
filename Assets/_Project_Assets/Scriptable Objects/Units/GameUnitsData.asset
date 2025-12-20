@@ -23,8 +23,10 @@ MonoBehaviour:
     - Key: 0
       Value: {fileID: 11400000, guid: d6e0bfca32f4aee46b55707b64b27ae0, type: 2}
     - Key: 1
-      Value: {fileID: 11400000, guid: d6e0bfca32f4aee46b55707b64b27ae0, type: 2}
+      Value: {fileID: 11400000, guid: 9758afbf5c3b4634a933b9b122e35a09, type: 2}
   ProjectilesData:
     _serializedList:
     - Key: 0
       Value: {fileID: 11400000, guid: 749430fdd959c604cbb2f4c5d0d58a14, type: 2}
+    - Key: 1
+      Value: {fileID: 11400000, guid: 46f97fb9862c32c4fa71a9bbc23f915a, type: 2}

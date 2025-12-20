@@ -17,3 +17,5 @@ MonoBehaviour:
   <Prefab>k__BackingField: {fileID: 3312728997542272041, guid: ad95cf0532fb840edb99302196037be4,
     type: 3}
   <BuildCost>k__BackingField: 5
+  <AttackDelay>k__BackingField: 0.5
+  <AttackRadius>k__BackingField: 15
