@@ -20,11 +20,10 @@ namespace Scripts.View.GamePlay.Turret
 
         private bool _releaseRequested;
 
-        void OnEnable() =>
-            _releaseRequested = false;
-
-        private void Start()
+        void OnEnable()
         {
+            _releaseRequested = false;
+            
             ITurretData turretData = _gameUnitData.TurretsData[_turretType];
 
             _attackUnit.Init(_unitFactoryService, turretData.ProjectileData, GetProjectileType());

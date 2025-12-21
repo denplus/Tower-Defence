@@ -29,7 +29,12 @@ namespace Scripts.View.GamePlay
             _attackUnit.StartEnemyCheck(AttackRadius, AttackDelay);
 
             _healthUnit.Init(MaxHealth);
+            
+            _signalBus.Subscribe<GameRestartSignal>(OnGameRestart);
         }
+
+        private void OnGameRestart(GameRestartSignal _) => 
+            _healthUnit.Init(MaxHealth);
 
         public void TakeDamage(int damage)
         {
