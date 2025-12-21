@@ -47,6 +47,12 @@ namespace Scripts.Services.UnitFactory
             return true;
         }
 
+        public void ReleaseAll()
+        {
+            foreach (var pair in _unitMap) 
+                pair.Value.Clear();
+        }
+
         private IObjectPool<GameObject> AddPool(GameObject prefab, int defaultCapacity = 32, int maxSize = 128, bool collectionCheck = true)
         {
             return new ObjectPool<GameObject>(

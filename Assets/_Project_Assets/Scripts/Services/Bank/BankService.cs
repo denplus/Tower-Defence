@@ -11,10 +11,12 @@ namespace Scripts.Services.Bank
         private readonly IPersistentService _persistentService;
         private readonly SignalBus _signalBus;
 
+        private const int StartBalance = 5; // TODO: Move to configs
+
         public BankService(SignalBus signalBus)
         {
             _signalBus = signalBus;
-            CoinsBalance = 0;
+            CoinsBalance = StartBalance;
         }
 
         public void AddBalance(int amount) =>
@@ -25,9 +27,9 @@ namespace Scripts.Services.Bank
 
         public bool CheckBalance(int amount) =>
             CoinsBalance - amount >= 0;
-        
-        public void Reset() => 
-            CoinsBalance = 0;
+
+        public void Reset() =>
+            CoinsBalance = StartBalance;
 
         private bool CheckEnoughCurrency(int amount, int sign)
         {

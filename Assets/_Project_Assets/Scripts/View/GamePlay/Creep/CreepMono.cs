@@ -19,24 +19,8 @@ namespace Scripts.View.GamePlay.Creep
 
         private IBehavior<CreepMono> _behavior;
         private IEnemyData _enemyData;
-        private bool _releaseRequested;
         
-        void OnEnable() =>
-            _releaseRequested = false;
-
-        public void TakeDamage(int damage)
-        {
-            if (_healthUnit.TryReduceHealth(damage))
-            {
-                _bankService.AddBalance(_enemyData.RewardForKill);
-                TryRelease();
-            }
-        }
-
-        public void SlowDownEffect(SlowDownAbility slowDownAbility) =>
-            _behavior.CastEffect(slowDownAbility);
-
-        public void SetData(IBehavior<CreepMono> behavior, int maxHealth, IEnemyData enemyData)
+        public void Init(IBehavior<CreepMono> behavior, int maxHealth, IEnemyData enemyData)
         {
             _enemyData = enemyData;
 
@@ -46,23 +30,22 @@ namespace Scripts.View.GamePlay.Creep
             _healthUnit.Init(maxHealth);
         }
 
+        public void TakeDamage(int damage)
+        {
+            if (_healthUnit.TryReduceHealth(damage))
+            {
+                _bankService.AddBalance(_enemyData.RewardForKill);
+                _unitFactoryService.TryRelease(_behavior.EnemyType.ToString(), gameObject);
+            }
+        }
+
+        public void SlowDownEffect(SlowDownAbility slowDownAbility) =>
+            _behavior.CastEffect(slowDownAbility);
+
         private void Update() =>
             _behavior?.Tick(this, Time.deltaTime);
-        
-        private void TryRelease()
-        {
-            if (_releaseRequested)
-                return;
 
-            _releaseRequested = true;
-            if (_unitFactoryService != null && _behavior != null)
-                _unitFactoryService.TryRelease(_behavior.EnemyType.ToString(), gameObject);
-        }
-
-        private void OnDisable()
-        {
+        private void OnDisable() => 
             _behavior?.OnDespawn(this);
-            TryRelease();
-        }
     }
 }

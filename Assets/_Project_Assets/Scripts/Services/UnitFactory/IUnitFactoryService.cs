@@ -6,5 +6,6 @@ namespace Scripts.Services.UnitFactory
     {
         bool TrySpawnUnit<T>(string type, out T comp) where T : MonoBehaviour;
         bool TryRelease(string type, GameObject obj);
+        void ReleaseAll();
     }
 }

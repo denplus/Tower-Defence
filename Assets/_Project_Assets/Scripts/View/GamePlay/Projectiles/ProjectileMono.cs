@@ -1,4 +1,3 @@
-using System;
 using Scripts.Data.Units.Interfaces;
 using Scripts.Services.UnitFactory;
 using Scripts.Utils;
@@ -18,10 +17,6 @@ namespace Scripts.View.GamePlay.Projectiles
 
         private Vector3 _previousPosition;
         private string _projectileType;
-        private bool _releaseRequested;
-
-        void OnEnable() =>
-            _releaseRequested = false;
 
         public void Init(IUnitFactoryService unitFactoryService, IProjectileData projectileData,
             Vector3 startPos, Transform destination, string projectileType)
@@ -65,16 +60,7 @@ namespace Scripts.View.GamePlay.Projectiles
             }
         }
 
-        private void TryReleaseProjectile()
-        {
-            if (_releaseRequested)
-                return;
-
-            _releaseRequested = true;
+        private void TryReleaseProjectile() => 
             _unitFactoryService?.TryRelease(_projectileType, gameObject);
-        }
-
-        private void OnDisable() =>
-            TryReleaseProjectile();
     }
 }
