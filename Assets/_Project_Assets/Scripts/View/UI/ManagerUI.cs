@@ -13,16 +13,16 @@ namespace Scripts.View.UI
 {
     public class ManagerUI : MonoBehaviour
     {
-        [Header("Texts"),SerializeField] private TMP_Text _balanceText;
+        [Header("Texts"), SerializeField] private TMP_Text _balanceText;
         [SerializeField] private TMP_Text _waveText;
-        [Header("Buttons"),SerializeField] private Button _restartBtn;
+        [Header("Buttons"), SerializeField] private Button _restartBtn;
         [SerializeField] private Button _buildTurretSimple;
         [SerializeField] private Button _buildTurretSlowDown;
 
         private SignalBus _signalBus;
         private ViewSystem _viewSystem;
         private IBankService _bankService;
-        
+
         private TurretWidgetUI _turretWidgetUI;
         private TextInfoWidgetUI _textInfoWidgetUI;
 
@@ -41,31 +41,36 @@ namespace Scripts.View.UI
 
             _textInfoWidgetUI = new TextInfoWidgetUI(_balanceText, _waveText, _signalBus, _bankService);
             _textInfoWidgetUI.Start();
-            
+
             _restartBtn.onClick.AddListener(RestartGamePlay);
 
             _signalBus.Subscribe<GameLoseSignal>(OnGameLose);
             _signalBus.Subscribe<GameWinSignal>(OnGameWin);
+            _signalBus.Subscribe<GameRestartSignal>(OnGameRestart);
         }
 
-        private void OnGameLose(GameLoseSignal signal) => 
+        private void OnGameLose(GameLoseSignal signal) =>
             _viewSystem.Show<LosePopupUI>().Forget();
 
-        private void OnGameWin(GameWinSignal signal) => 
+        private void OnGameWin(GameWinSignal signal) =>
             _viewSystem.Show<WinPopupUI>().Forget();
 
-        private void RestartGamePlay() => 
+        private void RestartGamePlay() =>
             _signalBus.TryFire(new GameRestartSignal());
+
+        private void OnGameRestart() =>
+            _textInfoWidgetUI.Reset();
 
         private void OnDestroy()
         {
             _turretWidgetUI.OnDestroy();
             _textInfoWidgetUI.OnDestroy();
-            
+
             _restartBtn.onClick.RemoveListener(RestartGamePlay);
 
             _signalBus.TryUnsubscribe<GameLoseSignal>(OnGameLose);
             _signalBus.TryUnsubscribe<GameWinSignal>(OnGameWin);
+            _signalBus.TryUnsubscribe<GameRestartSignal>(OnGameRestart);
         }
     }
 }

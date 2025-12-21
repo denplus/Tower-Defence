@@ -5,8 +5,8 @@ using Scripts.Services.Analytics;
 using Scripts.Services.Bank;
 using Scripts.Services.Persistence;
 using Scripts.Services.SceneManagement;
+using Scripts.Services.UnitFactory;
 using Scripts.Utils;
-using Scripts.View.GamePlay.UnitFactory;
 using Zenject;
 
 namespace Scripts

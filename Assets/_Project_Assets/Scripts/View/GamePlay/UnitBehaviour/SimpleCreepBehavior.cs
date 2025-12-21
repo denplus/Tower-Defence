@@ -16,8 +16,8 @@ namespace Scripts.View.GamePlay.UnitBehaviour
         private readonly PlayerCampMono _playerCamp;
         private readonly SpawnPointsMono _spawnPoints;
         private readonly IEnemyData _unitData;
-        private readonly CancellationTokenSource _ct = new();
 
+        private CancellationTokenSource _ct;
         private Transform _cachedTransform;
         private bool _isHitting;
         private bool _hasEffect;
@@ -33,6 +33,8 @@ namespace Scripts.View.GamePlay.UnitBehaviour
 
         public void OnSpawn(CreepMono view)
         {
+            _ct = new CancellationTokenSource();
+            
             _cachedTransform = view.transform;
             _cachedTransform.position = _spawnPoints.GetNextSpawnPoint();
 
@@ -42,7 +44,7 @@ namespace Scripts.View.GamePlay.UnitBehaviour
 
         public void Tick(CreepMono view, float dt)
         {
-            const float interactionDistance = 2.5f;
+            const float interactionDistance = 2.5f; // TODO: remove "magic number"
             float distanceToPlayer = Vector3.Distance(view.transform.position, _playerCamp.transform.position);
 
             // Move

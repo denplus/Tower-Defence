@@ -2,9 +2,9 @@ using System;
 using Scripts.Data.Units;
 using Scripts.Data.Units.Interfaces;
 using Scripts.Services.Bank;
+using Scripts.Services.UnitFactory;
 using Scripts.Utils;
 using Scripts.View.GamePlay.Turret;
-using Scripts.View.GamePlay.UnitFactory;
 using UnityEngine;
 using Object = UnityEngine.Object;
 

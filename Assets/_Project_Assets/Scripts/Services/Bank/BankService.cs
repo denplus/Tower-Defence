@@ -25,6 +25,9 @@ namespace Scripts.Services.Bank
 
         public bool CheckBalance(int amount) =>
             CoinsBalance - amount >= 0;
+        
+        public void Reset() => 
+            CoinsBalance = 0;
 
         private bool CheckEnoughCurrency(int amount, int sign)
         {

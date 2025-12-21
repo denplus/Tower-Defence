@@ -5,11 +5,12 @@ using Scripts._DI_Installers.Signals.Signals;
 using Scripts.Data.Units;
 using Scripts.Data.Units.Interfaces;
 using Scripts.Data.UnitsSpawning.Interfaces;
-using Scripts.Services.SceneManagement;
+using Scripts.Services.Bank;
+using Scripts.Services.UnitFactory;
 using Scripts.Utils;
 using Scripts.View.GamePlay.Creep;
 using Scripts.View.GamePlay.UnitBehaviour;
-using Scripts.View.GamePlay.UnitFactory;
+using UnityEngine;
 using Zenject;
 
 namespace Scripts.View.GamePlay.Controllers
@@ -21,14 +22,14 @@ namespace Scripts.View.GamePlay.Controllers
         private readonly SpawnPointsMono _spawnPoints;
         private readonly GameUnitData _gameUnitData;
         private readonly SignalBus _signalBus;
-        private readonly ISceneService _sceneService;
+        private readonly IBankService _bankService;
         private readonly IUnitFactoryService _unitFactoryService;
 
-        private CancellationToken _cancellationToken;
+        private CancellationTokenSource _ct;
 
         [Inject]
         public SpawnController(IUnitFactoryService unitFactoryService, IEnemyWavesData waveData, PlayerCampMono playerCamp,
-            SpawnPointsMono spawnPoints, GameUnitData gameUnitData, SignalBus signalBus, ISceneService sceneService)
+            SpawnPointsMono spawnPoints, GameUnitData gameUnitData, SignalBus signalBus, IBankService bankService)
         {
             _unitFactoryService = unitFactoryService;
             _waveData = waveData;
@@ -36,17 +37,16 @@ namespace Scripts.View.GamePlay.Controllers
             _spawnPoints = spawnPoints;
             _gameUnitData = gameUnitData;
             _signalBus = signalBus;
-            _sceneService = sceneService;
+            _bankService = bankService;
+
+            _ct = new();
 
             _signalBus.Subscribe<EnemyWaveСompleteSignal>(StartSpawn);
             _signalBus.Subscribe<GameRestartSignal>(OnGameRestartSignal);
         }
 
-        public void StartSpawn(EnemyWaveСompleteSignal signal) => 
+        public void StartSpawn(EnemyWaveСompleteSignal signal) =>
             Spawn(signal).Forget();
-
-        public void SetCancellationToken(CancellationToken destroyCancellationToken) =>
-            _cancellationToken = destroyCancellationToken;
 
         private async UniTask Spawn(EnemyWaveСompleteSignal signal)
         {
@@ -56,7 +56,7 @@ namespace Scripts.View.GamePlay.Controllers
                 for (int i = 0; i < wave.CreepsMaxAmountPerWave; i++)
                 {
                     SpawnEnemy(wave);
-                    await UniTask.Delay(TimeSpan.FromSeconds(wave.CreepSpawnDelay), cancellationToken: _cancellationToken);
+                    await UniTask.Delay(TimeSpan.FromSeconds(wave.CreepSpawnDelay), cancellationToken: _ct.Token);
                 }
 
                 _signalBus.TryFire(new EnemyWaveСompleteSignal(signal.WaveNumber + 1));
@@ -80,9 +80,9 @@ namespace Scripts.View.GamePlay.Controllers
                     IEnemyData enemyData = _gameUnitData.EnemiesData[unitData.Enemy];
                     SimpleCreepBehavior simpleCreepBehavior = new SimpleCreepBehavior(_playerCamp, _spawnPoints, enemyData);
                     string enemyType = GetEnemyType(unitData.Enemy);
-                    
+
                     // for simplicity, I attach the similar behavior for all creeps
-                    if (_unitFactoryService.TrySpawnUnit(enemyType, out CreepMono creep)) 
+                    if (_unitFactoryService.TrySpawnUnit(enemyType, out CreepMono creep))
                         creep.SetData(simpleCreepBehavior, enemyData.MaxHealth, enemyData);
                 }
             }
@@ -99,9 +99,19 @@ namespace Scripts.View.GamePlay.Controllers
 
         private void OnGameRestartSignal(GameRestartSignal _)
         {
+            _ct.Cancel();
+            _ct.Dispose();
             
-        }
+            _spawnPoints.Reset();
+            _bankService.Reset();
 
+            Transform projectTransform = ProjectContext.Instance.gameObject.transform;
+            for (int i = 0; i < projectTransform.childCount; i++)
+                projectTransform.GetChild(i).gameObject.SetActive(false);
+
+            _ct = new CancellationTokenSource();
+            StartSpawn(new EnemyWaveСompleteSignal(0));
+        }
 
         public void Dispose()
         {

@@ -6,7 +6,7 @@ using UnityEngine;
 using UnityEngine.Pool;
 using Zenject;
 
-namespace Scripts.View.GamePlay.UnitFactory
+namespace Scripts.Services.UnitFactory
 {
     public class UnitFactoryService : IUnitFactoryService, IDisposable
     {
@@ -61,7 +61,7 @@ namespace Scripts.View.GamePlay.UnitFactory
                 actionOnDestroy: inst =>
                 {
                     if (inst)
-                        UnityEngine.Object.Destroy(inst.gameObject);
+                        UnityEngine.Object.Destroy(inst);
                 },
                 collectionCheck: collectionCheck,
                 defaultCapacity: defaultCapacity,

@@ -25,6 +25,11 @@ namespace Scripts.View.UI.Widgets
             _signalBus.Subscribe<BalanceChangedSignal>(OnBalanceChange);
             _signalBus.Subscribe<EnemyWaveСompleteSignal>(OnEnemyWaveСompleteSignal);
 
+            Reset();
+        }
+        
+        public void Reset()
+        {
             _balanceText.text = $"Balance: {_bankService.CoinsBalance}";
             _waveText.text = $"Wave: 1";
         }

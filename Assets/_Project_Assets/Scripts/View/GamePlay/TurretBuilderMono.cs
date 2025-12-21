@@ -2,9 +2,9 @@ using System;
 using Scripts._DI_Installers.Signals.Signals;
 using Scripts.Data.Units;
 using Scripts.Services.Bank;
+using Scripts.Services.UnitFactory;
 using Scripts.Utils;
 using Scripts.View.GamePlay.Controllers;
-using Scripts.View.GamePlay.UnitFactory;
 using UnityEngine;
 using Zenject;
 

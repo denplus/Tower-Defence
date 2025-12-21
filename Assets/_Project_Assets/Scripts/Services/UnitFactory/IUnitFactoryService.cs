@@ -1,7 +1,6 @@
-using System;
 using UnityEngine;
 
-namespace Scripts.View.GamePlay.UnitFactory
+namespace Scripts.Services.UnitFactory
 {
     public interface IUnitFactoryService
     {

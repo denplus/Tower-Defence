@@ -11,7 +11,6 @@ namespace Scripts.View.GamePlay
 
         private void Start()
         {
-            _spawnController.SetCancellationToken(destroyCancellationToken);
             _spawnController.StartSpawn(new EnemyWaveСompleteSignal(0));
         }
 

@@ -1,8 +1,9 @@
+using System;
 using Scripts.Data.Units.Interfaces;
+using Scripts.Services.UnitFactory;
 using Scripts.Utils;
 using Scripts.View.Ability;
 using Scripts.View.GamePlay.Creep;
-using Scripts.View.GamePlay.UnitFactory;
 using UnityEngine;
 
 namespace Scripts.View.GamePlay.Projectiles
@@ -17,8 +18,12 @@ namespace Scripts.View.GamePlay.Projectiles
 
         private Vector3 _previousPosition;
         private string _projectileType;
+        private bool _releaseRequested;
 
-        public void Init(IUnitFactoryService unitFactoryService, IProjectileData projectileData, 
+        void OnEnable() =>
+            _releaseRequested = false;
+
+        public void Init(IUnitFactoryService unitFactoryService, IProjectileData projectileData,
             Vector3 startPos, Transform destination, string projectileType)
         {
             _cachedTransform = transform;
@@ -48,7 +53,7 @@ namespace Scripts.View.GamePlay.Projectiles
                 {
                     if (_projectileType == nameof(Const.Projectile.SlowDownProjectile))
                         creedMono.SlowDownEffect(new SlowDownAbility());
-                    
+
                     creedMono.TakeDamage(_projectileData.DamagePower);
                     TryReleaseProjectile();
                 }
@@ -59,10 +64,17 @@ namespace Scripts.View.GamePlay.Projectiles
                 _cachedTransform.rotation = Quaternion.LookRotation(direction, _cachedTransform.up);
             }
         }
-        
+
         private void TryReleaseProjectile()
         {
-            _unitFactoryService.TryRelease(nameof(Const.Projectile.SimpleProjectile), gameObject);
+            if (_releaseRequested)
+                return;
+
+            _releaseRequested = true;
+            _unitFactoryService?.TryRelease(_projectileType, gameObject);
         }
+
+        private void OnDisable() =>
+            TryReleaseProjectile();
     }
 }

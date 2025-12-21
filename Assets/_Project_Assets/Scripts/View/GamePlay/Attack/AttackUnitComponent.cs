@@ -1,9 +1,9 @@
 using System.Collections;
 using Scripts.Data.Units.Interfaces;
+using Scripts.Services.UnitFactory;
 using Scripts.Utils;
 using Scripts.View.GamePlay.Creep;
 using Scripts.View.GamePlay.Projectiles;
-using Scripts.View.GamePlay.UnitFactory;
 using UnityEngine;
 
 namespace Scripts.View.GamePlay.Attack

@@ -5,6 +5,7 @@ namespace Scripts.Services.Bank
         int CoinsBalance { get; }
         void AddBalance(int amount);
         bool TryBuy(int amount);
+        void Reset();
         bool CheckBalance(int amount);
     }
 }

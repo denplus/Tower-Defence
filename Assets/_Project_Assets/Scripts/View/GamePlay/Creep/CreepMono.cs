@@ -1,10 +1,9 @@
-using Scripts.Data.Units;
 using Scripts.Data.Units.Interfaces;
 using Scripts.Services.Bank;
+using Scripts.Services.UnitFactory;
 using Scripts.View.Ability;
 using Scripts.View.GamePlay.Health;
 using Scripts.View.GamePlay.UnitBehaviour;
-using Scripts.View.GamePlay.UnitFactory;
 using UnityEngine;
 using Zenject;
 
@@ -20,13 +19,17 @@ namespace Scripts.View.GamePlay.Creep
 
         private IBehavior<CreepMono> _behavior;
         private IEnemyData _enemyData;
+        private bool _releaseRequested;
+        
+        void OnEnable() =>
+            _releaseRequested = false;
 
         public void TakeDamage(int damage)
         {
             if (_healthUnit.TryReduceHealth(damage))
             {
                 _bankService.AddBalance(_enemyData.RewardForKill);
-                _unitFactoryService.TryRelease(_behavior.EnemyType.ToString(), gameObject);
+                TryRelease();
             }
         }
 
@@ -45,8 +48,21 @@ namespace Scripts.View.GamePlay.Creep
 
         private void Update() =>
             _behavior?.Tick(this, Time.deltaTime);
+        
+        private void TryRelease()
+        {
+            if (_releaseRequested)
+                return;
 
-        private void OnDisable() =>
+            _releaseRequested = true;
+            if (_unitFactoryService != null && _behavior != null)
+                _unitFactoryService.TryRelease(_behavior.EnemyType.ToString(), gameObject);
+        }
+
+        private void OnDisable()
+        {
             _behavior?.OnDespawn(this);
+            TryRelease();
+        }
     }
 }
