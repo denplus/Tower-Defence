@@ -48,7 +48,6 @@ namespace Scripts.View.GamePlay.Attack
                 if (Physics.OverlapSphereNonAlloc(transform.position, _attackRadius, _colliders, _enemyMask, QueryTriggerInteraction.Ignore) > 0)
                 {
                     // TODO: implement sort by distance
-
                     foreach (var enemyCollider in _colliders)
                     {
                         if (enemyCollider != null && MonoUtil.TryGetComponentInParent(enemyCollider.gameObject, out CreepMono creepMono))

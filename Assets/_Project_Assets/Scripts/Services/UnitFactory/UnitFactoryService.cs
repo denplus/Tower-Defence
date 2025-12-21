@@ -14,6 +14,7 @@ namespace Scripts.Services.UnitFactory
 
         private readonly IDictionary<string, IObjectPool<GameObject>> _unitMap = new Dictionary<string, IObjectPool<GameObject>>(32);
 
+        // TODO: When game game units type will grow move to separate classes each unit type
         public UnitFactoryService(GameUnitData gameUnitData)
         {
             _unitMap.TryAdd(nameof(Const.Enemy.SimpleCreep), AddPool(gameUnitData.EnemiesData[Const.Enemy.SimpleCreep].Prefab, 64));

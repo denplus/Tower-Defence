@@ -12,7 +12,6 @@ using Scripts.View.GamePlay.Creep;
 using Scripts.View.GamePlay.UnitBehaviour;
 using UnityEngine;
 using Zenject;
-using Object = System.Object;
 
 namespace Scripts.View.GamePlay.Controllers
 {

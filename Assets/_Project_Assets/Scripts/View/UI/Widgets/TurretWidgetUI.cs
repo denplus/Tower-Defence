@@ -1,5 +1,4 @@
 using Scripts._DI_Installers.Signals.Signals;
-using Scripts.Services.Bank;
 using Scripts.Utils;
 using UnityEngine.UI;
 using Zenject;

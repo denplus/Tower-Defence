@@ -1,7 +1,6 @@
 using System;
 using Cysharp.Threading.Tasks;
 using Scripts._DI_Installers.Signals;
-using Scripts.Services.Analytics;
 using Scripts.Services.Bank;
 using Scripts.Services.Persistence;
 using Scripts.Services.SceneManagement;
@@ -24,7 +23,7 @@ namespace Scripts
             }
             catch (Exception exception)
             {
-                // log exception
+                // TODO: log exception
             }
             finally
             {
@@ -42,8 +41,6 @@ namespace Scripts
             projContainer.Bind<IUnitFactoryService>().To<UnitFactoryService>().AsSingle();
             projContainer.Bind<IBankService>().To<BankService>().AsSingle();
 
-            SetupAnalyticsProvider(projContainer);
-
             _sceneService = new SceneService();
             projContainer.Bind<ISceneService>().FromInstance(_sceneService).AsSingle();
         }
@@ -51,17 +48,6 @@ namespace Scripts
         private async UniTask TryGetConfigs()
         {
             await UniTask.DelayFrame(1); // Here you can get some data from backend or set default one if no connection to server
-        }
-
-        private void SetupAnalyticsProvider(DiContainer projContainer)
-        {
-            IAnalyticsService analyticsService =
-#if FIREBASE_ANALYTICS
-                new FirebaseAnalyticsService();
-#else
-                new LocalAnalyticsService();
-#endif
-            projContainer.Bind<IAnalyticsService>().FromInstance(analyticsService).AsSingle();
         }
     }
 }
