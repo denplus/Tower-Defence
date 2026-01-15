@@ -89,6 +89,8 @@ namespace Scripts.View.GamePlay.Controllers
                     // for simplicity, I attach the similar behavior for all creeps
                     if (_unitFactoryService.TrySpawnUnit(enemyType, out CreepMono creep))
                         creep.Init(simpleCreepBehavior, enemyData.MaxHealth, enemyData);
+                    
+                    break;
                 }
             }
         }
