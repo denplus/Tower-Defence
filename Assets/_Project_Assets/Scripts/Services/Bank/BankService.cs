@@ -1,5 +1,6 @@
 using Scripts._DI_Installers.Signals.Signals;
 using Scripts.Services.Persistence;
+using UnityEngine;
 using Zenject;
 
 namespace Scripts.Services.Bank
@@ -33,6 +34,12 @@ namespace Scripts.Services.Bank
 
         private bool CheckEnoughCurrency(int amount, int sign)
         {
+            if (amount <= 0)
+            {
+                Debug.Log($"Amount can't be less than 0. Current amount: {amount}");
+                return false;
+            }
+            
             bool canBuy = true;
             if (CoinsBalance + amount * sign >= 0)
                 CoinsBalance += amount * sign;
